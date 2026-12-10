@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vegapunk · Assistente personale in italiano per il tuo PC</title>
+<meta name="description" content="Vegapunk trasforma Claude Code in un assistente personale in italiano: ricorda le cose, tiene la lista dei lavori aperti e ti mostra l'agenda. Gratis, open source, per chi non programma.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0c0f13">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:url" content="https://lekam7.github.io/vegapunk/">
+<meta property="og:title" content="Vegapunk · Assistente personale in italiano per il tuo PC">
+<meta property="og:description" content="Ricorda le cose, tiene la lista dei lavori aperti e ti mostra l'agenda. Gratis e open source, per chi non programma.">
+<meta property="og:image" content="https://lekam7.github.io/vegapunk/anteprima.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo di Vegapunk e un terminale di esempio con le cose in sospeso e l'agenda">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Vegapunk · Assistente personale in italiano per il tuo PC">
+<meta name="twitter:description" content="Ricorda le cose, tiene la lista dei lavori aperti e ti mostra l'agenda. Gratis e open source.">
+<meta name="twitter:image" content="https://lekam7.github.io/vegapunk/anteprima.png">
+<style>
+  :root {
+    --bg: #0c0f13; --sup: #141921; --sup2: #1c222c; --bordo: #2a3340;
+    --testo: #e8e6e1; --spento: #9aa3ad; --ambra: #f5a524; --menta: #5ad1b3;
+    --mono: Consolas, "Cascadia Mono", "SF Mono", Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--testo);
+    font: 17px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  a { color: var(--ambra); }
+  a:focus-visible, .bottone:focus-visible { outline: 3px solid var(--menta); outline-offset: 3px; }
+  .pagina { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+  .marchio { display: flex; align-items: center; gap: 10px; color: var(--testo); text-decoration: none; font-weight: 700; font-size: 20px; }
+  .marchio img { width: 36px; height: 36px; }
+  header nav a { color: var(--spento); text-decoration: none; font-size: 15px; }
+  header nav a:hover { color: var(--testo); }
+
+  .apertura { display: grid; gap: 36px; padding: 28px 0 56px; align-items: center; }
+  h1 { font-size: clamp(34px, 7vw, 56px); line-height: 1.08; margin: 0 0 18px; letter-spacing: -0.02em; }
+  h1 em { font-style: normal; color: var(--ambra); }
+  .sottotitolo { font-size: 19px; color: #cfd3d8; margin: 0 0 26px; max-width: 34em; }
+  .bottone {
+    display: inline-flex; align-items: center; gap: 12px; background: var(--ambra); color: #111;
+    font-weight: 700; font-size: 20px; text-decoration: none; padding: 17px 30px; border-radius: 14px;
+  }
+  .bottone:hover { background: #ffb83f; }
+  .bottone svg { width: 22px; height: 22px; }
+  .sotto-bottone { color: var(--spento); font-size: 15px; margin: 12px 0 0; }
+  .sotto-bottone a { color: var(--spento); }
+
+  .video { margin: 0 auto; width: 100%; max-width: 340px; }
+  .video video {
+    width: 100%; height: auto; aspect-ratio: 9 / 16; display: block; border-radius: 22px; background: #000;
+    border: 1px solid var(--bordo);
+  }
+  .video p { color: var(--spento); font-size: 14px; text-align: center; margin: 10px 0 0; }
+
+  section { padding: 44px 0; border-top: 1px solid #1b2129; }
+  h2 { font-size: clamp(26px, 4.5vw, 34px); margin: 0 0 8px; letter-spacing: -0.01em; }
+  .intro-sezione { color: var(--spento); margin: 0 0 26px; }
+
+  .esempi { display: grid; gap: 18px; }
+  .chat { background: var(--sup); border: 1px solid var(--bordo); border-radius: 14px; overflow: hidden; }
+  .chat h3 { margin: 0; padding: 12px 18px; font-size: 15px; font-weight: 600; color: var(--spento); background: var(--sup2); }
+  .chat .righe { padding: 16px 18px 18px; font-family: var(--mono); font-size: 15px; line-height: 1.55; }
+  .chat .tu { color: var(--testo); font-weight: 700; margin: 0 0 10px; }
+  .chat .tu::before { content: "> "; color: var(--ambra); }
+  .chat .vp { margin: 0; color: #d9dcdf; }
+  .chat .vp b { color: var(--menta); font-weight: 700; }
+  .nota-dati { color: var(--spento); font-size: 14px; margin: 16px 0 0; }
+
+  .requisiti { display: grid; gap: 14px; list-style: none; padding: 0; margin: 0; }
+  .requisiti li { background: var(--sup); border: 1px solid var(--bordo); border-radius: 14px; padding: 18px 20px; }
+  .requisiti strong { display: block; font-size: 19px; margin-bottom: 2px; }
+  .requisiti span { color: var(--spento); font-size: 15px; }
+
+  .passi { counter-reset: passo; list-style: none; padding: 0; margin: 0 0 26px; display: grid; gap: 14px; }
+  .passi li { counter-increment: passo; position: relative; padding: 4px 0 4px 62px; min-height: 46px; }
+  .passi li::before {
+    content: counter(passo); position: absolute; left: 0; top: 0; width: 44px; height: 44px; border-radius: 12px;
+    background: var(--sup2); border: 1px solid var(--bordo); color: var(--ambra); font-weight: 700; font-size: 20px;
+    display: grid; place-items: center;
+  }
+  .passi strong { display: block; font-size: 18px; }
+  .passi span { color: var(--spento); }
+  .avviso { background: #1d1a12; border: 1px solid #4a3a17; border-radius: 12px; padding: 14px 18px; color: #e9dcc0; font-size: 16px; }
+
+  .privacy { display: grid; gap: 14px; }
+  .privacy div { background: var(--sup); border: 1px solid var(--bordo); border-radius: 14px; padding: 18px 20px; }
+  .privacy h3 { margin: 0 0 6px; font-size: 18px; }
+  .privacy p { margin: 0; color: #cfd3d8; font-size: 16px; }
+
+  .finale { text-align: center; padding: 56px 0; }
+  .finale p { color: var(--spento); max-width: 36em; margin: 0 auto 24px; }
+
+  footer { border-top: 1px solid #1b2129; padding: 26px 0 40px; color: var(--spento); font-size: 14px; }
+  footer p { margin: 0 0 8px; }
+  footer a { color: var(--spento); }
+
+  @media (min-width: 760px) {
+    .apertura { grid-template-columns: 1.25fr 1fr; padding-top: 48px; }
+    .esempi { grid-template-columns: 1fr 1fr; }
+    .requisiti { grid-template-columns: repeat(3, 1fr); }
+    .privacy { grid-template-columns: 1fr 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<div class="pagina">
+
+<header>
+  <a class="marchio" href="./"><img src="logo.svg" alt="" width="36" height="36">Vegapunk</a>
+  <nav><a href="https://github.com/lekam7/vegapunk">Codice su GitHub</a></nav>
+</header>
+
+<main>
+<div class="apertura">
+  <div>
+    <h1>Un assistente personale <em>in italiano</em>, sul tuo PC.</h1>
+    <p class="sottotitolo">Vegapunk trasforma Claude Code in un aiutante che <strong>ricorda le cose</strong>, tiene la <strong>lista dei lavori aperti</strong> e ti mostra l'<strong>agenda sul desktop</strong>. Gli scrivi come in chat: non serve saper programmare.</p>
+    <a class="bottone" href="https://github.com/lekam7/vegapunk/archive/refs/heads/main.zip">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+      Scarica Vegapunk
+    </a>
+    <p class="sotto-bottone">Gratis · Licenza MIT · Windows 10 e 11 · <a href="#installare">come si installa</a></p>
+  </div>
+  <figure class="video" style="margin:0 auto">
+    <video src="demo.mp4" poster="poster.jpg" controls muted playsinline preload="none" width="1080" height="1920"
+      aria-label="Video dimostrativo di Vegapunk con dati di esempio"></video>
+    <p>Dimostrazione con dati di esempio, senza audio (84 secondi).</p>
+  </figure>
+</div>
+
+<section>
+  <h2>Cosa fa, in pratica</h2>
+  <p class="intro-sezione">Quattro conversazioni di esempio. Nomi, impegni e date sono inventati.</p>
+  <div class="esempi">
+    <article class="chat">
+      <h3>La mattina</h3>
+      <div class="righe">
+        <p class="tu">buongiorno</p>
+        <p class="vp"><b>In sospeso:</b> rinnovare l'assicurazione entro venerdì; revisione della bici, ferma da 14 giorni: faccio, rimando o chiudo?<br><b>Oggi:</b> dentista alle 10:30, calcetto alle 18.</p>
+      </div>
+    </article>
+    <article class="chat">
+      <h3>Una cosa da non dimenticare</h3>
+      <div class="righe">
+        <p class="tu">ricordami di disdire la palestra entro il 31</p>
+        <p class="vp">Aggiunta alle cose in sospeso e all'agenda per il 28, così hai tre giorni di margine. La ritrovi nel riepilogo del mattino finché non è chiusa.</p>
+      </div>
+    </article>
+    <article class="chat">
+      <h3>Un video da studiare</h3>
+      <div class="righe">
+        <p class="tu">trascrivi questo video: https://youtu.be/...</p>
+        <p class="vp">Trascritto sul tuo PC e riassunto in 5 punti. L'ho messo nella tua wiki, alla pagina "Orto sul balcone".</p>
+      </div>
+    </article>
+    <article class="chat">
+      <h3>La sera</h3>
+      <div class="righe">
+        <p class="tu">buonanotte</p>
+        <p class="vp">Memoria e agenda aggiornate, quaderno salvato. <b>Oggi</b> hai chiuso 2 cose. <b>Domani</b> riunione alle 8:30. Buonanotte!</p>
+      </div>
+    </article>
+  </div>
+  <p class="nota-dati">Le risposte vere cambiano ogni volta: Vegapunk è un insieme di regole e comandi pronti che guidano Claude, non un programma con frasi fisse.</p>
+</section>
+
+<section>
+  <h2>Cosa ti serve</h2>
+  <p class="intro-sezione">Tre cose, nient'altro.</p>
+  <ul class="requisiti">
+    <li><strong>Un PC con Windows</strong><span>Windows 10 o 11. Su Mac e Linux regole e agenti funzionano, gli script automatici no.</span></li>
+    <li><strong>Un abbonamento a Claude</strong><span>Un piano a pagamento di Anthropic che comprende Claude Code. Prezzi su <a href="https://claude.com/pricing">claude.com/pricing</a>.</span></li>
+    <li><strong>Circa 10 minuti</strong><span>Servono anche Python e Git, due programmi gratuiti: la guida spiega come installarli.</span></li>
+  </ul>
+</section>
+
+<section id="installare">
+  <h2>Come si installa</h2>
+  <p class="intro-sezione">Tre passi.</p>
+  <ol class="passi">
+    <li><strong>Scarica lo ZIP</strong><span>Con il pulsante <a href="https://github.com/lekam7/vegapunk/archive/refs/heads/main.zip">Scarica Vegapunk</a>. Il file finisce nella cartella Download.</span></li>
+    <li><strong>Estrailo</strong><span>Tasto destro sul file &gt; <em>Estrai tutto</em>.</span></li>
+    <li><strong>Doppio clic su "Installa Vegapunk"</strong><span>Dentro la cartella estratta. Rispondi alle domande in italiano; alla fine trovi sul Desktop l'icona "Vegapunk": aprila e scrivi "ciao".</span></li>
+  </ol>
+  <p class="avviso"><strong>Se Windows mostra "Windows ha protetto il PC"</strong>, premi <em>Ulteriori informazioni</em> &gt; <em>Esegui comunque</em>: succede con tutti i file scaricati da internet che non sono firmati. Preferisci fare a mano? C'è la <a href="https://github.com/lekam7/vegapunk/blob/main/docs/installazione-passo-passo.md">guida passo passo</a>.</p>
+</section>
+
+<section>
+  <h2>Privacy e sicurezza, senza giri di parole</h2>
+  <p class="intro-sezione">Cosa resta sul tuo PC e cosa no.</p>
+  <div class="privacy">
+    <div>
+      <h3>Sul tuo PC</h3>
+      <p>Memoria, lista delle cose in sospeso, agenda e wiki sono file sul tuo computer. Il quaderno condiviso con la chat è facoltativo e va tenuto in un tuo repository GitHub <strong>privato</strong>.</p>
+    </div>
+    <div>
+      <h3>Passa da Anthropic</h3>
+      <p>Quello che scrivi e i file che Vegapunk legge vengono inviati a Claude, sui server di Anthropic, per avere le risposte. Valgono le condizioni e la privacy del tuo abbonamento Claude. Non dargli dati che non manderesti a Claude.</p>
+    </div>
+    <div>
+      <h3>Ti chiede prima</h3>
+      <p>Le regole gli dicono di chiedere conferma prima di inviare messaggi, spendere soldi, pubblicare online o cancellare file. Sono istruzioni, non un blocco tecnico: controlla sempre quello che fa.</p>
+    </div>
+    <div>
+      <h3>Questo sito</h3>
+      <p>Niente cookie, niente statistiche, niente pubblicità. I moduli facoltativi per la casa (Alexa, sensori, mini server) usano servizi di terzi: leggi prima la <a href="https://github.com/lekam7/vegapunk/blob/main/docs/sicurezza.md">guida alla sicurezza</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="finale">
+  <h2>Provalo</h2>
+  <p>È un progetto personale, gratuito e open source, nato per uso proprio e condiviso così com'è, <strong>senza garanzie</strong>. Non è un prodotto di Anthropic.</p>
+  <a class="bottone" href="https://github.com/lekam7/vegapunk/archive/refs/heads/main.zip">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+    Scarica Vegapunk
+  </a>
+  <p class="sotto-bottone"><a href="https://github.com/lekam7/vegapunk">Guarda il codice su GitHub</a></p>
+</section>
+</main>
+
+<footer>
+  <p>Vegapunk di <a href="https://github.com/lekam7">lekam7</a> · <a href="https://github.com/lekam7/vegapunk/blob/main/LICENSE">Licenza MIT</a>: puoi usarlo, modificarlo e condividerlo liberamente.</p>
+  <p>Il software è fornito "così com'è", senza garanzie di alcun tipo. Claude e Claude Code sono prodotti di Anthropic; questo progetto non è affiliato ad Anthropic.</p>
+  <p>Video: <a href="demo.mp4">verticale</a> · <a href="demo-orizzontale.mp4">orizzontale</a> (dati di esempio).</p>
+</footer>
+
+</div>
+</body>
+</html>
