@@ -1,5 +1,9 @@
 # Vegapunk
 
+<p align="center"><img src="docs/marchio/copertina.png" alt="Vegapunk: un assistente, cinque aiutanti" width="720"></p>
+
+**Un assistente, cinque aiutanti.** Sito e video: https://lekam7.github.io/vegapunk/
+
 ## Cos'è
 Vegapunk è un **assistente personale in italiano** costruito sopra **Claude Code** (il programma di Anthropic
 che fa lavorare Claude sul tuo computer). Non è un programma nuovo da installare: è un insieme di **regole,
@@ -139,11 +143,15 @@ pagina appena sarà attivo.
 ## Licenza
 MIT (vedi [LICENSE](LICENSE)). Il server MCP per Fitbit citato nella guida è di terzi (licenza MIT) e non è incluso.
 
+## Il nome
+È un omaggio al Dr. Vegapunk di One Piece, il genio diviso in più personalità: qui un assistente con cinque
+aiutanti. Progetto indipendente, non affiliato a One Piece, ai suoi autori o editori, né ad Anthropic.
+
 ---
 
 ## English summary
 **Vegapunk** is a personal assistant for **Claude Code**, written entirely in **Italian**: a set of rules
-(`CLAUDE.md`), four sub-agents, four skills, a desktop agenda widget, a shared notebook with Claude chat and a
+(`CLAUDE.md`), five sub-agents, four skills, a desktop agenda widget, a shared notebook with Claude chat and a
 YouTube-to-wiki transcriber. Optional modules add a home server (Windows mini PC with a watchdog), a private
 Alexa skill, a Fitbit guide and a demo home dashboard.
 **Requirements:** Windows 10/11, Python 3.12, Git and a paid plan that includes Claude Code; the modules may need
