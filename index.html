@@ -6,7 +6,7 @@
 <title>Vegapunk · Assistente personale in italiano per il tuo PC</title>
 <meta name="description" content="Vegapunk trasforma Claude Code in un assistente personale in italiano: ricorda le cose, tiene la lista dei lavori aperti e ti mostra l'agenda. Gratis, open source, per chi non programma.">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0c0f13">
+<meta name="theme-color" content="#0b0d13">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -18,41 +18,44 @@
 <meta property="og:image" content="https://lekam7.github.io/vegapunk/anteprima.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Logo di Vegapunk e un terminale di esempio con le cose in sospeso e l'agenda">
+<meta property="og:image:alt" content="Logo di Vegapunk: un nucleo chiaro con cinque satelliti colorati in orbita. Un assistente, cinque aiutanti.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Vegapunk · Assistente personale in italiano per il tuo PC">
 <meta name="twitter:description" content="Ricorda le cose, tiene la lista dei lavori aperti e ti mostra l'agenda. Gratis e open source.">
 <meta name="twitter:image" content="https://lekam7.github.io/vegapunk/anteprima.png">
 <style>
   :root {
-    --bg: #0c0f13; --sup: #141921; --sup2: #1c222c; --bordo: #2a3340;
-    --testo: #e8e6e1; --spento: #9aa3ad; --ambra: #f5a524; --menta: #5ad1b3;
+    --bg: #0b0d13; --sup: #12151d; --sup2: #181c26; --bordo: #252a36;
+    --testo: #f4f0e7; --spento: #9a9ea8; --chiaro: #c0c4cc;
+    --org: #6ba5fb; --inv: #51bd85; --str: #b090f0; --cus: #dfaa47; --bug: #f47d67;
+    --ambra: #f4f0e7; --menta: #f4f0e7;
     --mono: Consolas, "Cascadia Mono", "SF Mono", Menlo, monospace;
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0; background: var(--bg); color: var(--testo);
-    font: 17px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    font: 17px/1.6 "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
   }
-  a { color: var(--ambra); }
-  a:focus-visible, .bottone:focus-visible { outline: 3px solid var(--menta); outline-offset: 3px; }
+  a { color: var(--testo); text-decoration-color: #5e636f; text-underline-offset: 3px; }
+  a:hover { text-decoration-color: var(--testo); }
+  a:focus-visible, .bottone:focus-visible { outline: 3px solid var(--org); outline-offset: 3px; }
   .pagina { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
   header { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
-  .marchio { display: flex; align-items: center; gap: 10px; color: var(--testo); text-decoration: none; font-weight: 700; font-size: 20px; }
+  .marchio { display: flex; align-items: center; gap: 10px; color: var(--testo); text-decoration: none; font-weight: 600; font-size: 21px; letter-spacing: -0.01em; }
   .marchio img { width: 36px; height: 36px; }
   header nav a { color: var(--spento); text-decoration: none; font-size: 15px; }
   header nav a:hover { color: var(--testo); }
 
   .apertura { display: grid; gap: 36px; padding: 28px 0 56px; align-items: center; }
-  h1 { font-size: clamp(34px, 7vw, 56px); line-height: 1.08; margin: 0 0 18px; letter-spacing: -0.02em; }
-  h1 em { font-style: normal; color: var(--ambra); }
-  .sottotitolo { font-size: 19px; color: #cfd3d8; margin: 0 0 26px; max-width: 34em; }
+  h1 { font-size: clamp(36px, 7vw, 60px); line-height: 1.06; margin: 0 0 20px; letter-spacing: -0.03em; font-weight: 600; }
+  h1 em { font-style: normal; color: var(--spento); }
+  .sottotitolo { font-size: 19px; color: var(--chiaro); margin: 0 0 26px; max-width: 34em; }
   .bottone {
-    display: inline-flex; align-items: center; gap: 12px; background: var(--ambra); color: #111;
-    font-weight: 700; font-size: 20px; text-decoration: none; padding: 17px 30px; border-radius: 14px;
+    display: inline-flex; align-items: center; gap: 12px; background: var(--testo); color: var(--bg);
+    font-weight: 600; font-size: 19px; text-decoration: none; padding: 16px 30px; border-radius: 999px;
   }
-  .bottone:hover { background: #ffb83f; }
+  .bottone:hover { background: #ffffff; }
   .bottone svg { width: 22px; height: 22px; }
   .sotto-bottone { color: var(--spento); font-size: 15px; margin: 12px 0 0; }
   .sotto-bottone a { color: var(--spento); }
@@ -64,8 +67,8 @@
   }
   .video p { color: var(--spento); font-size: 14px; text-align: center; margin: 10px 0 0; }
 
-  section { padding: 44px 0; border-top: 1px solid #1b2129; }
-  h2 { font-size: clamp(26px, 4.5vw, 34px); margin: 0 0 8px; letter-spacing: -0.01em; }
+  section { padding: 44px 0; border-top: 1px solid var(--sup2); }
+  h2 { font-size: clamp(26px, 4.5vw, 36px); margin: 0 0 8px; letter-spacing: -0.02em; font-weight: 600; }
   .intro-sezione { color: var(--spento); margin: 0 0 26px; }
 
   .esempi { display: grid; gap: 18px; }
@@ -73,9 +76,9 @@
   .chat h3 { margin: 0; padding: 12px 18px; font-size: 15px; font-weight: 600; color: var(--spento); background: var(--sup2); }
   .chat .righe { padding: 16px 18px 18px; font-family: var(--mono); font-size: 15px; line-height: 1.55; }
   .chat .tu { color: var(--testo); font-weight: 700; margin: 0 0 10px; }
-  .chat .tu::before { content: "> "; color: var(--ambra); }
-  .chat .vp { margin: 0; color: #d9dcdf; }
-  .chat .vp b { color: var(--menta); font-weight: 700; }
+  .chat .tu::before { content: "> "; color: var(--spento); }
+  .chat .vp { margin: 0; color: var(--chiaro); }
+  .chat .vp b { color: var(--testo); font-weight: 700; }
   .nota-dati { color: var(--spento); font-size: 14px; margin: 16px 0 0; }
 
   .requisiti { display: grid; gap: 14px; list-style: none; padding: 0; margin: 0; }
@@ -87,34 +90,39 @@
   .passi li { counter-increment: passo; position: relative; padding: 4px 0 4px 62px; min-height: 46px; }
   .passi li::before {
     content: counter(passo); position: absolute; left: 0; top: 0; width: 44px; height: 44px; border-radius: 12px;
-    background: var(--sup2); border: 1px solid var(--bordo); color: var(--ambra); font-weight: 700; font-size: 20px;
+    background: var(--sup2); border: 1px solid var(--bordo); color: var(--testo); font-weight: 600; font-size: 20px;
     display: grid; place-items: center;
   }
   .passi strong { display: block; font-size: 18px; }
   .passi span { color: var(--spento); }
-  .avviso { background: #1d1a12; border: 1px solid #4a3a17; border-radius: 12px; padding: 14px 18px; color: #e9dcc0; font-size: 16px; }
+  .avviso { background: var(--sup); border: 1px solid var(--bordo); border-radius: 14px; padding: 14px 18px; color: var(--chiaro); font-size: 16px; }
 
   .privacy { display: grid; gap: 14px; }
   .privacy div { background: var(--sup); border: 1px solid var(--bordo); border-radius: 14px; padding: 18px 20px; }
   .privacy h3 { margin: 0 0 6px; font-size: 18px; }
-  .privacy p { margin: 0; color: #cfd3d8; font-size: 16px; }
+  .privacy p { margin: 0; color: var(--chiaro); font-size: 16px; }
 
   .schema { display: grid; gap: 12px; }
   .nodo { background: var(--sup); border: 1px solid var(--bordo); border-radius: 14px; padding: 14px 18px; }
   .nodo strong { display: block; font-size: 18px; }
   .nodo span { color: var(--spento); font-size: 15px; }
   .nodo-tu { max-width: 420px; margin: 0 auto; width: 100%; text-align: center; }
-  .nodo-capo { max-width: 620px; margin: 0 auto; width: 100%; text-align: center; border-color: var(--ambra); background: #1d1a12; }
-  .nodo-capo strong { color: var(--ambra); font-size: 22px; }
-  .agenti .nodo strong { color: var(--menta); }
+  .nodo-capo { max-width: 620px; margin: 0 auto; width: 100%; text-align: center; border-color: #5e636f; background: var(--sup2); }
+  .nodo-capo strong { color: var(--testo); font-size: 22px; }
+  .nodo-capo strong::before { content: ""; display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: var(--testo); margin-right: 10px; vertical-align: 1px; }
+  .agenti .nodo strong { color: var(--testo); }
+  .agenti .nodo strong::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; background: var(--c); }
+  .agenti .nodo:nth-child(1) { --c: var(--org); } .agenti .nodo:nth-child(2) { --c: var(--inv); }
+  .agenti .nodo:nth-child(3) { --c: var(--str); } .agenti .nodo:nth-child(4) { --c: var(--cus); }
+  .agenti .nodo:nth-child(5) { --c: var(--bug); }
   .nodo-base { background: var(--sup2); }
-  .freccia { text-align: center; color: var(--ambra); font-size: 26px; line-height: 1; }
+  .freccia { text-align: center; color: var(--spento); font-size: 26px; line-height: 1; }
   .agenti, .basi { display: grid; gap: 12px; }
   .basi { margin-top: 14px; padding-top: 18px; border-top: 1px dashed var(--bordo); }
   .finale { text-align: center; padding: 56px 0; }
   .finale p { color: var(--spento); max-width: 36em; margin: 0 auto 24px; }
 
-  footer { border-top: 1px solid #1b2129; padding: 26px 0 40px; color: var(--spento); font-size: 14px; }
+  footer { border-top: 1px solid var(--sup2); padding: 26px 0 40px; color: var(--spento); font-size: 14px; }
   footer p { margin: 0 0 8px; }
   footer a { color: var(--spento); }
 
@@ -200,7 +208,7 @@
 
 <section id="come-funziona">
   <h2>Come funziona</h2>
-  <p class="intro-sezione">Un assistente principale, cinque specialisti, una memoria e alcuni comandi pronti.</p>
+  <p class="intro-sezione">Un assistente, cinque aiutanti: ognuno ha il suo colore, come nel logo. Più una memoria e alcuni comandi pronti.</p>
   <div class="schema">
     <div class="nodo nodo-tu"><strong>Tu</strong><span>scrivi come in chat, in italiano</span></div>
     <div class="freccia" aria-hidden="true">↓</div>
@@ -281,6 +289,7 @@
 <footer>
   <p>Vegapunk di <a href="https://github.com/lekam7">lekam7</a> · <a href="https://github.com/lekam7/vegapunk/blob/main/LICENSE">Licenza MIT</a>: puoi usarlo, modificarlo e condividerlo liberamente.</p>
   <p>Il software è fornito "così com'è", senza garanzie di alcun tipo. Claude e Claude Code sono prodotti di Anthropic; questo progetto non è affiliato ad Anthropic.</p>
+  <p>Il nome è un omaggio al Dr. Vegapunk di One Piece, il genio diviso in più personalità. Progetto indipendente, non affiliato a One Piece, ai suoi autori o editori.</p>
   <p>Video: <a href="demo.mp4">verticale</a> · <a href="demo-orizzontale.mp4">orizzontale</a> (dati di esempio).</p>
 </footer>
 

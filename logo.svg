@@ -1,5 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Vegapunk">
-  <rect x="2" y="2" width="60" height="60" rx="14" fill="#141922" stroke="#2A3340" stroke-width="2"/>
-  <path d="M17 19 L32 38 L47 19" fill="none" stroke="#F5A524" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="25" y="45" width="14" height="5" rx="1.5" fill="#5AD1B3"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Vegapunk">
+  <g fill="none" stroke="#F4F0E7" stroke-opacity=".4" stroke-width="2.1" stroke-linecap="round">
+    <path d="M60.88 14.64A37 37 0 0 1 80.27 28.73"/>
+    <path d="M87.00 49.42A37 37 0 0 1 79.59 72.22"/>
+    <path d="M61.99 85.00A37 37 0 0 1 38.01 85.00"/>
+    <path d="M20.41 72.22A37 37 0 0 1 13.00 49.42"/>
+    <path d="M19.73 28.73A37 37 0 0 1 39.12 14.64"/>
+  </g>
+  <circle cx="50" cy="50" r="18" fill="#F4F0E7"/>
+  <circle cx="50" cy="13" r="7.5" fill="#6BA5FB"/>
+  <circle cx="85.19" cy="38.57" r="7.5" fill="#51BD85"/>
+  <circle cx="71.75" cy="79.93" r="7.5" fill="#B090F0"/>
+  <circle cx="28.25" cy="79.93" r="7.5" fill="#DFAA47"/>
+  <circle cx="14.81" cy="38.57" r="7.5" fill="#F47D67"/>
 </svg>
