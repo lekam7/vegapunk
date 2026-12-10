@@ -2,7 +2,7 @@
 
 Questo repository (da tenere **privato**) è il quaderno condiviso tra:
 - **Claude chat** (app Claude su telefono/web)
-- **Calcifer** (Claude Code sul PC Windows, cartella `Calcifer` sul Desktop)
+- **Vegapunk** (Claude Code sul PC Windows, cartella `Vegapunk` sul Desktop)
 
 Serve a far sapere a ognuno cosa è stato discusso o fatto con l'altro.
 
@@ -11,9 +11,9 @@ Serve a far sapere a ognuno cosa è stato discusso o fatto con l'altro.
 2. Leggi `profilo.md`, l'ultimo riassunto in `diario/riassunti/` (se esiste), poi gli ultimi 3 file in `diario/` (i più recenti per nome).
 3. Se la richiesta riguarda un progetto, leggi il suo file in `progetti/`.
 
-## Quando l'utente dice "salva", "salva per calcifer", "salva per la chat" o a fine lavoro importante
+## Quando l'utente dice "salva", "salva per vegapunk", "salva per la chat" o a fine lavoro importante
 1. Crea un file in `diario/` chiamato `AAAA-MM-GG-fonte-argomento.md`
-   (fonte = `chat` oppure `calcifer`), usando il modello in `diario/_modello.md`.
+   (fonte = `chat` oppure `vegapunk`), usando il modello in `diario/_modello.md`.
 2. Se cambia lo stato di un progetto (decisione, avanzamento, problema), aggiorna anche il suo file in `progetti/`.
 3. Fai commit e push su `main` con un messaggio breve in italiano.
 4. Prima del push fai `git pull --rebase` per non sovrascrivere le note dell'altro.
@@ -52,4 +52,4 @@ In questo quaderno **non vanno mai**:
 - password, chiavi API, token o credenziali di qualsiasi tipo.
 Si scrivono solo progetti, idee, configurazioni e decisioni.
 
-Se l'utente ha cartelle con dati di lavoro o di altre persone (sono elencate tra le cartelle vietate del `CLAUDE.md` di Calcifer), nessun Claude deve mai aprirle, leggerle, elencarle o cercarci dentro: il contenuto andrebbe online. Se per un compito servirebbe aprirle, fermati e dillo all'utente.
+Se l'utente ha cartelle con dati di lavoro o di altre persone (sono elencate tra le cartelle vietate del `CLAUDE.md` di Vegapunk), nessun Claude deve mai aprirle, leggerle, elencarle o cercarci dentro: il contenuto andrebbe online. Se per un compito servirebbe aprirle, fermati e dillo all'utente.

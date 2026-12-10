@@ -1,10 +1,10 @@
-# Wiki delle conoscenze di Calcifer
+# Wiki delle conoscenze di Vegapunk
 
-Schema "LLM Wiki" di Karpathy. Calcifer scrive e mantiene; l'utente la sfoglia, per esempio in Obsidian.
+Schema "LLM Wiki" di Karpathy. Vegapunk scrive e mantiene; l'utente la sfoglia, per esempio in Obsidian.
 
 ## Cartelle
 - `fonti/`: materiale grezzo (trascrizioni YouTube, articoli). **Non si modifica mai.** Le trascrizioni arrivano qui da sole con `youtube\trascrivi.bat <link>`.
-- `pagine/`: una pagina per argomento, scritta da Calcifer in italiano semplice, con collegamenti `[[nome-pagina]]`.
+- `pagine/`: una pagina per argomento, scritta da Vegapunk in italiano semplice, con collegamenti `[[nome-pagina]]`.
 - `indice.md`: elenco di tutte le pagine, ognuna con una riga di riassunto (si parte da `indice.example.md`).
 
 ## Regole

@@ -2,7 +2,7 @@
   "_leggimi": "Copia questo file come config.json e cambia i valori. %USERPROFILE% vale la tua cartella utente. Lascia vuoto (\"\") cio' che non usi.",
   "nome_utente": "Mario",
   "porta": 8790,
-  "agenda": "%USERPROFILE%\\Desktop\\Calcifer\\agenda\\agenda.json",
+  "agenda": "%USERPROFILE%\\Desktop\\Vegapunk\\agenda\\agenda.json",
   "salute": "",
   "claude": "%USERPROFILE%\\.local\\bin\\claude.exe",
   "python_casa": "C:\\Program Files\\Python312\\python.exe",

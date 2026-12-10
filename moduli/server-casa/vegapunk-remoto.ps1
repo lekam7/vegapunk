@@ -1,19 +1,19 @@
-# FACOLTATIVO. Calcifer del server raggiungibile dall'app Claude (funzione "Remote Control" di Claude Code).
-# ATTENZIONE: chi entra nel tuo account Claude puo' dare ordini a Calcifer sul server, con i permessi che gli hai dato.
-# Usalo solo se il tuo account Claude ha l'accesso in due passaggi e se sul server Calcifer ha regole prudenti
+# FACOLTATIVO. Vegapunk del server raggiungibile dall'app Claude (funzione "Remote Control" di Claude Code).
+# ATTENZIONE: chi entra nel tuo account Claude puo' dare ordini a Vegapunk sul server, con i permessi che gli hai dato.
+# Usalo solo se il tuo account Claude ha l'accesso in due passaggi e se sul server Vegapunk ha regole prudenti
 # (niente dati di lavoro o di salute, niente comandi da amministratore senza la tua conferma).
 #
-# Pensato per un'attivita' "Calcifer Remoto" all'avvio e ogni 15 minuti (se e' gia' acceso non ne parte un altro).
+# Pensato per un'attivita' "Vegapunk Remoto" all'avvio e ogni 15 minuti (se e' gia' acceso non ne parte un altro).
 # Il registro tiene solo righe utili (senza codici del terminale e animazioni), in UTF-8; oltre 5 MB passa a .log.1.
 param(
-  [string]$Cartella = "$env:USERPROFILE\Desktop\Calcifer",    # cartella da cui parte Calcifer (con il suo CLAUDE.md)
-  [string]$NomeSessione = 'Calcifer casa'
+  [string]$Cartella = "$env:USERPROFILE\Desktop\Vegapunk",    # cartella da cui parte Vegapunk (con il suo CLAUDE.md)
+  [string]$NomeSessione = 'Vegapunk casa'
 )
 if (Get-CimInstance Win32_Process -Filter "Name='claude.exe'" | Where-Object CommandLine -match 'remote-control') { exit 0 }
 $claude = (Get-Command claude -ErrorAction SilentlyContinue).Source
 if (-not $claude) { $claude = "$env:USERPROFILE\.local\bin\claude.exe" }
 Set-Location $Cartella
-$log = Join-Path $PSScriptRoot 'calcifer-remoto.log'
+$log = Join-Path $PSScriptRoot 'vegapunk-remoto.log'
 function Ruota { if ((Test-Path $log) -and (Get-Item $log).Length -gt 5MB) { Move-Item $log "$log.1" -Force } }
 function Scrivi($m) { Add-Content $log "$(Get-Date -Format 'yyyy-MM-dd HH:mm') $m" -Encoding utf8 }
 Ruota

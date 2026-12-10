@@ -1,4 +1,4 @@
-# AAAA-MM-GG — Argomento (fonte: chat / calcifer)
+# AAAA-MM-GG — Argomento (fonte: chat / vegapunk)
 
 ## Di cosa abbiamo parlato
 - …

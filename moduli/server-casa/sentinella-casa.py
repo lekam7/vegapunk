@@ -12,7 +12,7 @@ Ogni controllo parte solo se e' configurato e se i file che gli servono ci sono:
  6. programma della caldaia       se "programma_caldaia.registro" esiste (es. dal pacchetto termostato-turni)
  7. stanze troppo fredde          stanze in "stanze" con un sensore del Lab e una soglia minima
 
-I problemi trovati vanno nel file "avvisi" (stato attuale, Calcifer lo legge al primo messaggio)
+I problemi trovati vanno nel file "avvisi" (stato attuale, Vegapunk lo legge al primo messaggio)
 e in sentinella.log (una riga quando un problema compare e una quando sparisce).
 
 Uso:

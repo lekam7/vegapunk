@@ -1,14 +1,14 @@
 {
   "_leggimi": "Copia questo file come config.json e cambia i valori. Un controllo senza dati (vuoto o file mancante) viene saltato. I percorsi relativi partono dalla cartella della sentinella; %USERPROFILE% vale la tua cartella utente.",
-  "avvisi": "%USERPROFILE%\\Desktop\\Calcifer\\casa\\avvisi.json",
+  "avvisi": "%USERPROFILE%\\Desktop\\Vegapunk\\casa\\avvisi.json",
   "registro": "sentinella.log",
   "stato": "sentinella-stato.json",
-  "prefisso_attivita": "Calcifer",
+  "prefisso_attivita": "Vegapunk",
   "registri": [
     "%USERPROFILE%\\termostato-turni\\caldaia_turni.log"
   ],
   "lab": {
-    "dati": "%USERPROFILE%\\Desktop\\Calcifer\\casa\\home-lab\\dati.json",
+    "dati": "%USERPROFILE%\\Desktop\\Vegapunk\\casa\\home-lab\\dati.json",
     "vecchio_dopo_minuti": 10
   },
   "termostato": {

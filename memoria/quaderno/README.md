@@ -1,6 +1,6 @@
 # Quaderno condiviso
 
-Quaderno condiviso tra Claude chat (telefono) e Calcifer (Claude Code sul PC).
+Quaderno condiviso tra Claude chat (telefono) e Vegapunk (Claude Code sul PC).
 
 > **Attenzione: questo quaderno deve restare un repository GitHub PRIVATO.**
 > Dentro ci finiscono il tuo profilo, il diario delle conversazioni e lo stato dei tuoi progetti.
@@ -11,7 +11,7 @@ Quaderno condiviso tra Claude chat (telefono) e Calcifer (Claude Code sul PC).
 - `progetti/` → un file per ogni progetto, con lo stato aggiornato
 - `diario/` → un riassunto per ogni conversazione importante
 
-**Come si usa:** a fine discussione scrivi "salva per calcifer" (in chat) oppure "salva per la chat" (a Calcifer).
+**Come si usa:** a fine discussione scrivi "salva per vegapunk" (in chat) oppure "salva per la chat" (a Vegapunk).
 Quando apri l'altro, lui legge le note nuove e sa già tutto.
 
 **Privacy:** qui non si scrivono mai dati di altre persone, dati di salute, password o chiavi.

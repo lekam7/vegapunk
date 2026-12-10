@@ -16,7 +16,7 @@
 ## Obiettivi di questo periodo
 - Mettere da parte una piccola cifra ogni mese.
 - Fare sport tre volte a settimana.
-- Imparare a usare meglio Calcifer per le cose ripetitive.
+- Imparare a usare meglio Vegapunk per le cose ripetitive.
 
 ## Progetti attivi
 - Un file per progetto in `progetti/` (per esempio `progetti/orto-sul-balcone.md`).

@@ -1,4 +1,4 @@
-"""Widget da desktop con l'agenda di Calcifer (legge agenda.json, si aggiorna ogni minuto).
+"""Widget da desktop con l'agenda di Vegapunk (legge agenda.json, si aggiorna ogni minuto).
 Prima volta: copia agenda.example.json in agenda.json nella stessa cartella.
 Mostra oggi e i prossimi 3 giorni. Clic sul widget: si apre il calendario del mese con le cose in sospeso.
 Trascina per spostarlo; tasto destro: Apri calendario / Aggiorna / Chiudi."""
@@ -9,7 +9,7 @@ QUI = os.path.dirname(os.path.abspath(__file__))
 AGENDA, POS = os.path.join(QUI, 'agenda.json'), os.path.join(QUI, 'posizione.json')
 BG, CARD, TXT, MUTED, ACCENT, LINE = '#1C1E24', '#23262E', '#E6E8EE', '#8A90A0', '#8FA6FF', '#2E323C'
 SCURO, SCELTO, SPENTO, FERMA = '#14161B', '#30354A', '#555B6A', '#F0A35E'
-AGENTI = {'calcifer': ('#FF8A3D', 'Calcifer'), 'organizzatore': ('#8FA6FF', 'Organizzatore'),
+AGENTI = {'vegapunk': ('#FF8A3D', 'Vegapunk'), 'organizzatore': ('#8FA6FF', 'Organizzatore'),
           'buggy': ('#6FD3A8', 'Buggy'), 'stratega': ('#B39DFF', 'Stratega'),
           'custode': ('#A8C97F', 'Custode')}  # per un nuovo agente aggiungi qui: 'nome': ('#colore', 'Etichetta')
 GIORNI = ['lun', 'mar', 'mer', 'gio', 'ven', 'sab', 'dom']
@@ -175,7 +175,7 @@ class Widget(tk.Tk):
         c = self.corpo = tk.Frame(self, bg=BG, width=LARGH); c.pack(fill='both')
         oggi = dt.date.today()
         bar = tk.Frame(c, bg=BG); bar.pack(fill='x', padx=14, pady=(12, 6))
-        self.testo(bar, '🔥 Agenda di Calcifer', 12, TXT, True).pack(side='left')
+        self.testo(bar, '🔬 Agenda di Vegapunk', 12, TXT, True).pack(side='left')
         self.testo(bar, f'{NOMI[oggi.weekday()]} {oggi:%d/%m}', 10, MUTED).pack(side='right')
         if err:
             self.testo(c, err, 10, '#FF6B6B').pack(fill='x', padx=14, pady=6); return
@@ -216,7 +216,7 @@ class Calendario(tk.Toplevel):
     def __init__(self, widget):
         super().__init__(widget)
         self.w = widget
-        self.title('Calendario di Calcifer')
+        self.title('Calendario di Vegapunk')
         self.configure(bg=BG)
         sw, sh = self.winfo_screenwidth(), self.winfo_screenheight()
         self.W, self.H = min(1280, sw - 60), min(820, sh - 100)

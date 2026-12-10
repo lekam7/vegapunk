@@ -1,15 +1,15 @@
-# Guida: Calcifer legge i dati del bracciale Fitbit (Google Health)
+# Guida: Vegapunk legge i dati del bracciale Fitbit (Google Health)
 
 **Solo una guida, nessun codice.** Questo pacchetto non contiene programmi per il bracciale: si usa un server MCP
-scritto da altri, che Calcifer (Claude Code) interroga quando glielo chiedi.
+scritto da altri, che Vegapunk (Claude Code) interroga quando glielo chiedi.
 
 ## Prima di iniziare: leggi qui
 - Il server MCP è **di terzi**: `jorgeschnura/google-health-mcp` su GitHub, licenza **MIT**.
-  È un **progetto giovane** (al momento della stesura un solo commit): leggi il codice o fallo leggere a Calcifer
+  È un **progetto giovane** (al momento della stesura un solo commit): leggi il codice o fallo leggere a Vegapunk
   prima di usarlo, e controlla che chiami solo i server di Google.
 - Sono **dati di salute**: restano sul tuo PC. Non metterli nella wiki, nel quaderno o in file che sincronizzi o pubblichi.
-- Uso consigliato: **sola lettura** e **solo su richiesta** ("Calcifer, come ho dormito?").
-  Calcifer non deve scrivere niente su Google né leggere i dati senza che tu lo chieda.
+- Uso consigliato: **sola lettura** e **solo su richiesta** ("Vegapunk, come ho dormito?").
+  Vegapunk non deve scrivere niente su Google né leggere i dati senza che tu lo chieda.
 
 ## Requisiti
 - Python **3.10 o più recente**, Git.
@@ -53,13 +53,13 @@ claude mcp add google-health --scope user -- C:\percorso\google-health-mcp\env\S
 (controlla la sintassi con `claude mcp add --help`). Poi apri Claude Code e chiedi "come ho dormito stanotte?".
 
 ## La scadenza dei 7 giorni
-Con l'app Google in modalità **"Test"**, Google fa scadere l'autorizzazione dopo circa **7 giorni**: Calcifer smette di
+Con l'app Google in modalità **"Test"**, Google fa scadere l'autorizzazione dopo circa **7 giorni**: Vegapunk smette di
 leggere i dati e serve di nuovo `google-health-mcp-auth --force`.
 Per renderla stabile bisogna **pubblicare l'app** ("In produzione") nella schermata di consenso OAuth: Google chiede
 una **pagina con l'informativa sulla privacy** e la verifica del dominio dove la pubblichi. Valuta se ti conviene:
 per un uso personale puoi anche rifare l'autorizzazione ogni settimana.
 
-## Regole da dare a Calcifer
+## Regole da dare a Vegapunk
 Aggiungi al tuo `CLAUDE.md` qualcosa come:
 > I dati del bracciale si leggono solo quando li chiedo, con gli strumenti di sola lettura del server google-health.
 > Non copiarli in memoria, nel quaderno o nella wiki. Non aprire la cartella `.google-health-mcp`.

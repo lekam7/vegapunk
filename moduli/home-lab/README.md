@@ -1,7 +1,7 @@
 # Modulo Lab: pagina d'esempio della casa
 
 `index.html` è una **pagina d'esempio**: un appartamento inventato (Soggiorno, Cucina, Bagno, Camera, Studio, Ingresso)
-con temperature e apparecchi finti. Serve per vedere com'è fatto il "Lab" di Calcifer e per partire con la tua casa.
+con temperature e apparecchi finti. Serve per vedere com'è fatto il "Lab" di Vegapunk e per partire con la tua casa.
 
 **Facoltativo.** Non contiene nessun dato vero e non si collega a nessun dispositivo.
 

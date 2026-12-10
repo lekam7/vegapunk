@@ -12,7 +12,7 @@ description: Controllo settimanale di memoria, quaderno, agenda, cose in sospeso
 5. Passa al custode SOLO le voci approvate. Ricordagli di scrivere la data di oggi in `ultimo-controllo-memoria.txt` e, se tocca il quaderno, di fare `git pull --rebase`, commit e push solo di quello.
 6. Riporta all'utente in breve cosa è stato cambiato e cosa no.
 
-## Novità per migliorare Calcifer
-7. Insieme al custode, avvia in background l'agente `stratega` con il compito: (a) leggere in `%USERPROFILE%\.claude\cache\changelog.md` le novità di Claude Code uscite dopo la data di `ultimo-controllo-memoria.txt`; (b) cercare su YouTube video recenti (ultima settimana) su novità di Claude Code, risparmio di token, agenti e automazioni, scartando quelli già presenti in `%USERPROFILE%\Desktop\Calcifer\wiki\fonti\`; (c) scegliere AL MASSIMO 3 video, solo da titolo e descrizione, e restituirne i link; (d) dire quali novità del changelog servono a Calcifer o ai programmi dell'utente. SOLO proposte, non cambiare nulla.
+## Novità per migliorare Vegapunk
+7. Insieme al custode, avvia in background l'agente `stratega` con il compito: (a) leggere in `%USERPROFILE%\.claude\cache\changelog.md` le novità di Claude Code uscite dopo la data di `ultimo-controllo-memoria.txt`; (b) cercare su YouTube video recenti (ultima settimana) su novità di Claude Code, risparmio di token, agenti e automazioni, scartando quelli già presenti in `%USERPROFILE%\Desktop\Vegapunk\wiki\fonti\`; (c) scegliere AL MASSIMO 3 video, solo da titolo e descrizione, e restituirne i link; (d) dire quali novità del changelog servono a Vegapunk o ai programmi dell'utente. SOLO proposte, non cambiare nulla.
 8. Trascrivi i video scelti con la skill `trascrivi-video` (riassunto e wiki). Controlla ogni promessa dei video sul changelog o sulla guida ufficiale.
 9. Mostra all'utente poche righe: cosa vale la pena provare, cosa è solo pubblicità. Non attivare nulla senza il suo ok.

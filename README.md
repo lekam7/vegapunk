@@ -1,7 +1,7 @@
 # Vegapunk
 
 ## Cos'è
-Calcifer è un **assistente personale in italiano** costruito sopra **Claude Code** (il programma di Anthropic
+Vegapunk è un **assistente personale in italiano** costruito sopra **Claude Code** (il programma di Anthropic
 che fa lavorare Claude sul tuo computer). Non è un programma nuovo da installare: è un insieme di **regole,
 agenti e comandi pronti** che trasformano Claude Code in un aiutante che ricorda le cose, tiene una lista dei
 lavori aperti, mostra l'agenda sul desktop e, se vuoi, comanda alcune cose di casa.
@@ -9,7 +9,7 @@ lavori aperti, mostra l'agenda sul desktop e, se vuoi, comanda alcune cose di ca
 Esempio di una conversazione (dati inventati):
 ```
 Tu:       buongiorno
-Calcifer: Vita: rinnovo assicurazione entro venerdì; prenotare la revisione della bici (ferma da 14 giorni:
+Vegapunk: Vita: rinnovo assicurazione entro venerdì; prenotare la revisione della bici (ferma da 14 giorni:
           faccio, rimando o chiudo?). Lo stratega ha un'idea da approvare: unire due promemoria doppi.
 ```
 
@@ -33,18 +33,20 @@ ogni volta cosa incollare e cosa si deve vedere.
 - **Scheda video NVIDIA**, solo per trascrivere i video più in fretta con Whisper (senza funziona lo stesso, ma molto più lentamente).
 
 ## Costi possibili
-- Calcifer è gratuito. **Claude Code no:** serve un abbonamento Anthropic a pagamento (prezzi su claude.com/pricing).
+- Vegapunk è gratuito. **Claude Code no:** serve un abbonamento Anthropic a pagamento (prezzi su claude.com/pricing).
 - **Tuya IoT Core:** la prova è gratuita ma **scade dopo circa un mese** e va rinnovata a mano; Tuya può cambiare le condizioni.
 - Amazon Developer e Tailscale hanno piani gratuiti per l'uso personale (controlla sui loro siti: possono cambiare).
 - Il mini PC sempre acceso consuma corrente.
 
 ## Cosa c'è dentro
 ```
-calcifer/
+vegapunk/
   README.md                 questa pagina
   LICENSE                   licenza MIT
   .gitignore                file che non devono mai finire su GitHub
-  base/                     il cuore di Calcifer
+  Installa Vegapunk.bat     installazione con doppio clic (avvia installa.ps1)
+  installa.ps1              l'installazione guidata, in italiano
+  base/                     il cuore di Vegapunk
     CLAUDE.example.md         le regole (da compilare con il tuo nome)
     agents/                   4 agenti: buggy, organizzatore, stratega, custode
     skills/                   4 comandi pronti: buonanotte, controllo-domenica, salva-quaderno, trascrivi-video
@@ -58,7 +60,7 @@ calcifer/
     youtube/                  trascrizione dei video YouTube nella wiki
   moduli/                   facoltativi, ognuno con il suo README
     server-casa/              mini PC sempre acceso, sentinella, attività pianificate
-    alexa/                    skill Alexa privata che parla con Calcifer
+    alexa/                    skill Alexa privata che parla con Vegapunk
     fitbit/                   guida per leggere i dati del bracciale (nessun codice)
     home-lab/                 pagina d'esempio della casa con dati finti
   docs/
@@ -69,13 +71,13 @@ calcifer/
 ## Dove vanno le cose dopo l'installazione
 | Dal pacchetto | Sul tuo PC |
 |---|---|
-| `base\CLAUDE.example.md` | `%USERPROFILE%\Desktop\Calcifer\CLAUDE.md` |
-| `base\agents\*.md` | `%USERPROFILE%\Desktop\Calcifer\.claude\agents\` |
+| `base\CLAUDE.example.md` | `%USERPROFILE%\Desktop\Vegapunk\CLAUDE.md` |
+| `base\agents\*.md` | `%USERPROFILE%\Desktop\Vegapunk\.claude\agents\` |
 | `base\skills\*` | `%USERPROFILE%\.claude\skills\` |
-| `base\agenda\` | `%USERPROFILE%\Desktop\Calcifer\agenda\` |
-| `base\in-sospeso.example.md`, `base\cose-fatte.example.md` | `%USERPROFILE%\Desktop\Calcifer\` |
-| `base\stratega-giorno\` | `%USERPROFILE%\Desktop\Calcifer\stratega-giorno\` |
-| `memoria\wiki\` e `memoria\youtube\` | `%USERPROFILE%\Desktop\Calcifer\wiki\` e `...\Calcifer\youtube\` |
+| `base\agenda\` | `%USERPROFILE%\Desktop\Vegapunk\agenda\` |
+| `base\in-sospeso.example.md`, `base\cose-fatte.example.md` | `%USERPROFILE%\Desktop\Vegapunk\` |
+| `base\stratega-giorno\` | `%USERPROFILE%\Desktop\Vegapunk\stratega-giorno\` |
+| `memoria\wiki\` e `memoria\youtube\` | `%USERPROFILE%\Desktop\Vegapunk\wiki\` e `...\Vegapunk\youtube\` |
 | `memoria\quaderno\` | un tuo repository GitHub **privato**, scaricato in `%USERPROFILE%\Desktop\quaderno\` |
 
 `%USERPROFILE%` è la tua cartella utente di Windows (quella con il tuo nome, che contiene Desktop e Download).
@@ -83,7 +85,16 @@ calcifer/
 `trascrivi.py` salva i testi in `..\wiki\fonti\`.
 
 ## Installazione
-La guida completa, con ogni comando e cosa devi vedere, è in
+**La strada facile (doppio clic):**
+1. premi il pulsante verde **Code** > **Download ZIP** in cima a questa pagina;
+2. tasto destro sullo ZIP scaricato > **Estrai tutto**;
+3. nella cartella estratta fai **doppio clic su "Installa Vegapunk"** e rispondi alle domande della finestra.
+
+La finestra controlla i programmi necessari (e chiede prima di installare Python o Git), copia i file, scrive il
+tuo nome nelle regole, fa le prove "a secco" e crea sul desktop l'icona **"Vegapunk"**. Non sovrascrive cartelle
+che hai già, non crea attività pianificate e non chiede permessi da amministratore.
+
+**La strada manuale:** la guida completa, con ogni comando e cosa devi vedere, è in
 **[docs/installazione-passo-passo.md](docs/installazione-passo-passo.md)**. In breve:
 1. scarichi lo ZIP e lo estrai;
 2. copi i file nelle cartelle della tabella qui sopra;
@@ -91,7 +102,7 @@ La guida completa, con ogni comando e cosa devi vedere, è in
 4. scrivi il tuo nome e le tue cartelle vietate nelle regole;
 5. fai le prove "a secco" (non toccano niente);
 6. crei le attività pianificate che ti servono;
-7. apri Claude Code nella cartella `Calcifer` e saluti.
+7. apri Claude Code nella cartella `Vegapunk` e saluti.
 
 I moduli si installano dopo, ognuno con il suo README.
 
@@ -121,7 +132,7 @@ Segnalazioni e proposte sono benvenute nelle Issues. Prima di allegare registri 
 chiavi, indirizzi e dati personali.
 
 ## Sostieni il progetto
-Se Calcifer ti è utile, potrai sostenerlo con **GitHub Sponsors**: il pulsante "Sponsor" comparirà in cima a questa
+Se Vegapunk ti è utile, potrai sostenerlo con **GitHub Sponsors**: il pulsante "Sponsor" comparirà in cima a questa
 pagina appena sarà attivo.
 <!-- SEGNAPOSTO: aggiungere .github/FUNDING.yml e il link a GitHub Sponsors dopo l'approvazione. -->
 
@@ -131,11 +142,12 @@ MIT (vedi [LICENSE](LICENSE)). Il server MCP per Fitbit citato nella guida è di
 ---
 
 ## English summary
-**Calcifer** is a personal assistant for **Claude Code**, written entirely in **Italian**: a set of rules
+**Vegapunk** is a personal assistant for **Claude Code**, written entirely in **Italian**: a set of rules
 (`CLAUDE.md`), four sub-agents, four skills, a desktop agenda widget, a shared notebook with Claude chat and a
 YouTube-to-wiki transcriber. Optional modules add a home server (Windows mini PC with a watchdog), a private
 Alexa skill, a Fitbit guide and a demo home dashboard.
 **Requirements:** Windows 10/11, Python 3.12, Git and a paid plan that includes Claude Code; the modules may need
 Tuya IoT, Amazon Developer, Tailscale and an NVIDIA GPU (optional, for Whisper).
+**Install:** download the ZIP, extract it and double-click `Installa Vegapunk.bat` (guided setup in Italian).
 **License:** MIT. **Warning:** never commit your keys, tokens or personal files (see `.gitignore`), keep the
 notebook repository private, and expose only `/alexa` through Tailscale Funnel.

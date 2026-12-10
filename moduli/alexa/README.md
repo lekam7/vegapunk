@@ -1,17 +1,17 @@
 # Modulo Alexa
 
-Una skill Alexa **privata** che fa parlare Calcifer dall'Echo:
+Una skill Alexa **privata** che fa parlare Vegapunk dall'Echo:
 "Alexa, chiedi al mio assistente che turno ho domani", "...di accendere le luci", "...di mettere le sveglie".
 
 **Facoltativo.** Serve il modulo `../server-casa/` (un computer sempre acceso).
 
 ## Cosa fa
-- **Risposte veloci** senza intelligenza artificiale: turni dall'agenda di Calcifer (oggi, domani, stasera, un giorno
+- **Risposte veloci** senza intelligenza artificiale: turni dall'agenda di Vegapunk (oggi, domani, stasera, un giorno
   della settimana, "il 12", giorni di riposo).
 - **Sonno, battito e passi** solo se hai i dati del bracciale in un file (vedi "Dati del bracciale"). Senza quel file
-  queste risposte sono spente e le domande vanno a Calcifer.
-- **Domande libere** a Calcifer (`claude -p`) con il solo strumento di **lettura** e solo sulle cartelle di agenda
-  (ed eventuale salute). Alexa aspetta al massimo circa 8 secondi: se Calcifer non ha finito, dici
+  queste risposte sono spente e le domande vanno a Vegapunk.
+- **Domande libere** a Vegapunk (`claude -p`) con il solo strumento di **lettura** e solo sulle cartelle di agenda
+  (ed eventuale salute). Alexa aspetta al massimo circa 8 secondi: se Vegapunk non ha finito, dici
   "Alexa, chiedi al mio assistente la risposta".
 - **Comandi di casa** con un elenco chiuso (luci, condizionatori) e un elenco di apparecchi **da non toccare mai**.
 - **Sveglie**: legge i turni dei prossimi 7 giorni e mette promemoria Alexa secondo le tue regole.
@@ -19,7 +19,7 @@ Una skill Alexa **privata** che fa parlare Calcifer dall'Echo:
 ## File
 | File | A cosa serve |
 |---|---|
-| `alexa_calcifer.py` | Il programma della skill (Flask + libreria ufficiale Amazon). Ascolta solo su `127.0.0.1`. |
+| `alexa_vegapunk.py` | Il programma della skill (Flask + libreria ufficiale Amazon). Ascolta solo su `127.0.0.1`. |
 | `casa_alexa.py` | Comandi di casa, elenco chiuso. Si prova anche da solo: `python casa_alexa.py "spegni la luce"`. |
 | `modello-it.json` | Modello vocale italiano da incollare nella console Alexa (invocazione "mio assistente"). |
 | `config.example.json` | Nome, percorsi, regole delle sveglie, condizionatori, apparecchi da non toccare. Si copia come `config.json`. |
@@ -44,7 +44,7 @@ Una skill Alexa **privata** che fa parlare Calcifer dall'Echo:
 4. Copia `config.example.json` come `config.json` e compila: nome, percorso dell'agenda, regole delle sveglie,
    condizionatori e l'elenco **da_non_toccare**. Quello che non usi lascialo vuoto.
 5. Prova i comandi di casa senza Alexa: `python casa_alexa.py "accendi la tv"` deve rispondere che non la tocca.
-6. Avvia la skill: `env\Scripts\python.exe alexa_calcifer.py` (ascolta su `127.0.0.1:8790`).
+6. Avvia la skill: `env\Scripts\python.exe alexa_vegapunk.py` (ascolta su `127.0.0.1:8790`).
 7. Pubblica **solo** il percorso `/alexa` con Tailscale Funnel, per esempio:
    ```
    tailscale funnel --bg --set-path /alexa http://127.0.0.1:8790/alexa
@@ -57,7 +57,7 @@ Una skill Alexa **privata** che fa parlare Calcifer dall'Echo:
 11. Avvio automatico con `../server-casa/crea-attivita.ps1` (PowerShell come amministratore, nella cartella di quello script), per esempio:
     ```
     Set-ExecutionPolicy -Scope Process Bypass -Force
-    .\crea-attivita.ps1 -Nome 'Calcifer Alexa' -Programma "$env:USERPROFILE\alexa\env\Scripts\python.exe" -Argomenti "`"$env:USERPROFILE\alexa\alexa_calcifer.py`"" -AllAvvio
+    .\crea-attivita.ps1 -Nome 'Vegapunk Alexa' -Programma "$env:USERPROFILE\alexa\env\Scripts\python.exe" -Argomenti "`"$env:USERPROFILE\alexa\alexa_vegapunk.py`"" -AllAvvio
     ```
 
 ## Luci
@@ -76,7 +76,7 @@ battito e passi. Formato letto:
           "steps": 5400, "resting_hr": 60, "hr_avg": 72, "hr_min": 55, "hr_max": 130, "hrv_ms": 40},
  "base": {"battito_riposo": 61}}
 ```
-Questo pacchetto **non** include il programma che crea il file: vedi `../fitbit/GUIDA.md` per collegare Calcifer al bracciale.
+Questo pacchetto **non** include il programma che crea il file: vedi `../fitbit/GUIDA.md` per collegare Vegapunk al bracciale.
 Pensa bene prima di farlo: sono dati di salute, e chiunque in stanza può chiederli ad Alexa.
 
 ## Sicurezza: leggi prima di attivare
@@ -86,8 +86,8 @@ Pensa bene prima di farlo: sono dati di salute, e chiunque in stanza può chiede
   le richieste false vengono rifiutate. Non togliere questi controlli.
 - Il programma ascolta solo su `127.0.0.1`: dalla rete di casa non si raggiunge direttamente.
 - **Chiunque sia nella stanza può parlare ad Alexa**: ospiti, bambini, la TV. Non mettere nell'agenda o nei dati letti
-  da Calcifer cose che non diresti ad alta voce, e metti in `da_non_toccare` gli apparecchi critici (presa del PC, caldaia...).
-- Calcifer qui ha solo lo strumento di **lettura** (`--allowedTools Read`) e solo sulle cartelle indicate: non dargli altro.
+  da Vegapunk cose che non diresti ad alta voce, e metti in `da_non_toccare` gli apparecchi critici (presa del PC, caldaia...).
+- Vegapunk qui ha solo lo strumento di **lettura** (`--allowedTools Read`) e solo sulle cartelle indicate: non dargli altro.
 - `alexa-config.json`, `config.json` e i registri (`alexa.log`, `alexa-casa.log`) restano solo sul server.
 
 ## Limiti noti

@@ -1,7 +1,7 @@
 # Prima configurazione del mini PC "server di casa".
 # Si lancia SUL MINI PC, da PowerShell aperto come amministratore, una volta sola:
 #   powershell -ExecutionPolicy Bypass -File setup-minipc.ps1 -ChiavePubblica "C:\percorso\id_ed25519.pub"
-# La chiave pubblica e' quella del PC da cui Calcifer si colleghera' (file .pub, MAI la chiave privata).
+# La chiave pubblica e' quella del PC da cui Vegapunk si colleghera' (file .pub, MAI la chiave privata).
 # Cosa fa: rete di casa privata, accesso SSH solo dalla rete di casa con la tua chiave, desktop remoto,
 # risposta al ping, mai in sospensione. Alla fine stampa l'indirizzo del mini PC.
 param(

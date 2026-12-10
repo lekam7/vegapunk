@@ -1,7 +1,7 @@
-# Messaggio da incollare a Calcifer (una volta sola)
+# Messaggio da incollare a Vegapunk (una volta sola)
 
 Prima crea su GitHub un repository **privato** (per esempio `quaderno`) e copiaci i file di questa cartella.
-Poi copia tutto il testo qui sotto, sostituisci `{UTENTE}` e `{QUADERNO}` con il tuo nome utente GitHub e il nome del repository, e incollalo in Claude Code, dentro la cartella `Calcifer`:
+Poi copia tutto il testo qui sotto, sostituisci `{UTENTE}` e `{QUADERNO}` con il tuo nome utente GitHub e il nome del repository, e incollalo in Claude Code, dentro la cartella `Vegapunk`:
 
 ---
 

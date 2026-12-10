@@ -5,11 +5,11 @@
 #
 # Esempi (cambia i percorsi con i tuoi):
 #   # sentinella ogni 15 minuti
-#   .\crea-attivita.ps1 -Nome 'Calcifer Sentinella Casa' -Programma 'C:\Program Files\Python312\pythonw.exe' `
+#   .\crea-attivita.ps1 -Nome 'Vegapunk Sentinella Casa' -Programma 'C:\Program Files\Python312\pythonw.exe' `
 #       -Argomenti "`"$env:USERPROFILE\server-casa\sentinella-casa.py`"" -OgniMinuti 15
 #   # skill Alexa all'avvio del server, riavviata se si ferma
-#   .\crea-attivita.ps1 -Nome 'Calcifer Alexa' -Programma "$env:USERPROFILE\alexa\env\Scripts\python.exe" `
-#       -Argomenti "`"$env:USERPROFILE\alexa\alexa_calcifer.py`"" -AllAvvio
+#   .\crea-attivita.ps1 -Nome 'Vegapunk Alexa' -Programma "$env:USERPROFILE\alexa\env\Scripts\python.exe" `
+#       -Argomenti "`"$env:USERPROFILE\alexa\alexa_vegapunk.py`"" -AllAvvio
 #   # aggiungi -Prova per vedere cosa verrebbe creato senza creare niente
 param(
   [Parameter(Mandatory = $true)][string]$Nome,

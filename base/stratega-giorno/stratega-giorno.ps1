@@ -1,11 +1,11 @@
 # Ricerca giornaliera dei miglioramenti (stratega).
-# Pensata per un'attivita' pianificata di Windows, per esempio "Calcifer Stratega" ogni giorno alle 5:30.
-# Se trova idee le salva in Desktop\Calcifer\proposte\AAAA-MM-GG-giorno.md (Calcifer le mostra all'utente);
+# Pensata per un'attivita' pianificata di Windows, per esempio "Vegapunk Stratega" ogni giorno alle 5:30.
+# Se trova idee le salva in Desktop\Vegapunk\proposte\AAAA-MM-GG-giorno.md (Vegapunk le mostra all'utente);
 # se non trova niente non scrive nulla. Messaggi ed errori vanno solo in stratega-giorno.log, mai nelle proposte.
 $qui = Split-Path -Parent $MyInvocation.MyCommand.Path
 $log = Join-Path $qui 'stratega-giorno.log'
 $errori = Join-Path $qui 'stratega-giorno-errori.tmp'
-$cal = "$env:USERPROFILE\Desktop\Calcifer"
+$cal = "$env:USERPROFILE\Desktop\Vegapunk"
 $out = Join-Path $cal "proposte\$(Get-Date -Format 'yyyy-MM-dd')-giorno.md"
 function Scrivi($m) { Add-Content $log "$(Get-Date -Format 'yyyy-MM-dd HH:mm') $m" -Encoding utf8 }
 if (Test-Path $out) { exit 0 }
@@ -14,7 +14,7 @@ if (Test-Path $out) { exit 0 }
 $claude = (Get-Command claude -ErrorAction SilentlyContinue).Source
 if (-not $claude) { $claude = "$env:USERPROFILE\.local\bin\claude.exe" }
 try {
-  Get-ScheduledTask | ? TaskName -like 'Calcifer*' | % { $i = $_ | Get-ScheduledTaskInfo
+  Get-ScheduledTask | ? TaskName -like 'Vegapunk*' | % { $i = $_ | Get-ScheduledTaskInfo
     "$($_.TaskName) | $($_.State) | ultimo avvio $($i.LastRunTime) | risultato $($i.LastTaskResult)" } |
     Set-Content (Join-Path $qui 'stratega-attivita.txt') -Encoding utf8
   New-Item -ItemType Directory -Force (Split-Path $out) | Out-Null

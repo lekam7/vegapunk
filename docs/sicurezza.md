@@ -1,6 +1,6 @@
-# Sicurezza: leggi prima di usare Calcifer e i moduli
+# Sicurezza: leggi prima di usare Vegapunk e i moduli
 
-Calcifer lavora sul tuo computer con i permessi che gli dai. Queste regole servono a non perdere dati e a non
+Vegapunk lavora sul tuo computer con i permessi che gli dai. Queste regole servono a non perdere dati e a non
 pubblicare per errore cose tue.
 
 ## 1. Chiavi e token mai su GitHub
@@ -10,7 +10,7 @@ pubblicare per errore cose tue.
   dal `.gitignore` e non caricare mai quei file, nemmeno in un repository privato.
 - Chi ha le chiavi Tuya può comandare i tuoi dispositivi. Se pensi che una chiave sia finita online, **cambiala
   subito** sul sito del servizio (Tuya, Amazon, Google).
-- Nelle regole di Calcifer c'è già: non aprire `config.env` né file con chiavi o token.
+- Nelle regole di Vegapunk c'è già: non aprire `config.env` né file con chiavi o token.
 
 ## 2. Il quaderno resta privato
 Il quaderno condiviso contiene il tuo profilo, il diario delle conversazioni e lo stato dei tuoi progetti.
@@ -24,9 +24,9 @@ Deve stare in un repository GitHub **privato**. Non renderlo mai pubblico, neanc
 - Il programma della skill controlla firma, data e skill_id di ogni richiesta: non togliere questi controlli.
 
 ## 4. L'assistente sul server: solo strumenti di lettura
-Quando Calcifer risponde da Alexa o da un'attività automatica, deve avere **solo lo strumento di lettura**
+Quando Vegapunk risponde da Alexa o da un'attività automatica, deve avere **solo lo strumento di lettura**
 (`--allowedTools Read`) e solo sulle cartelle che servono. Non dargli strumenti di scrittura, comandi o accesso
-a cartelle con chiavi, dati di lavoro o di salute. Il controllo a distanza (`calcifer-remoto.ps1`) è facoltativo:
+a cartelle con chiavi, dati di lavoro o di salute. Il controllo a distanza (`vegapunk-remoto.ps1`) è facoltativo:
 attivalo solo con l'accesso in due passaggi sul tuo account Claude.
 
 ## 5. Attenzione a ciò che si dice ad Alexa
@@ -37,7 +37,7 @@ voce, e metti nell'elenco "da non toccare" gli apparecchi critici (presa del PC,
 ## 6. Niente dati di lavoro o di salute nella wiki
 La wiki e il quaderno sono per conoscenze generali, progetti e decisioni. Non metterci pratiche di lavoro, dati
 di altre persone (nomi, indirizzi, targhe, documenti) o dati di salute. Le cartelle con questi dati vanno
-nell'elenco delle **cartelle vietate** del tuo `CLAUDE.md`: Calcifer non le apre, non le legge e non le elenca.
+nell'elenco delle **cartelle vietate** del tuo `CLAUDE.md`: Vegapunk non le apre, non le legge e non le elenca.
 Per provare i programmi usa solo dati inventati.
 
 ## 7. Librerie non ufficiali
@@ -45,7 +45,7 @@ Per provare i programmi usa solo dati inventati.
 cambiare il loro servizio in ogni momento e il programma può smettere di funzionare senza preavviso. Anche la
 prova gratuita di Tuya IoT Core **scade** e va rinnovata a mano.
 
-## 8. Cose che Calcifer fa solo con il tuo sì
+## 8. Cose che Vegapunk fa solo con il tuo sì
 Le regole di base gli chiedono di domandare prima di: inviare mail o messaggi, spendere soldi, pubblicare online,
 cancellare file che non ha creato lui. Non togliere queste righe dal tuo `CLAUDE.md`.
 

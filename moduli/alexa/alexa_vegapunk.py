@@ -1,10 +1,10 @@
-"""Skill Alexa privata per Calcifer. Gira sul server di casa, porta locale (predefinita 8790).
-Alexa -> Tailscale Funnel (pubblico, solo /alexa) -> questo programma -> risposte veloci dai dati o Calcifer (claude -p).
+"""Skill Alexa privata per Vegapunk. Gira sul server di casa, porta locale (predefinita 8790).
+Alexa -> Tailscale Funnel (pubblico, solo /alexa) -> questo programma -> risposte veloci dai dati o Vegapunk (claude -p).
 
 Sicurezza: la libreria ufficiale di Amazon verifica firma e data di ogni richiesta; accetto solo il mio skill_id
-(file alexa-config.json, che resta solo sul server). Calcifer qui puo' solo LEGGERE (agenda ed eventuale salute):
+(file alexa-config.json, che resta solo sul server). Vegapunk qui puo' solo LEGGERE (agenda ed eventuale salute):
 niente comandi, niente modifiche. I comandi di casa passano da casa_alexa.py, con un elenco chiuso.
-Alexa aspetta al massimo ~8 s: se Calcifer non ha finito in 6 s, la risposta resta pronta per
+Alexa aspetta al massimo ~8 s: se Vegapunk non ha finito in 6 s, la risposta resta pronta per
 "Alexa, chiedi al mio assistente la risposta" (una sola risposta in sospeso per tutti: pensato per una persona sola).
 
 Impostazioni in config.json (copia di config.example.json), chiave della skill in alexa-config.json.
@@ -51,7 +51,7 @@ def ore(m):
     return f'{m // 60} ore e {m % 60} minuti' if m else None
 
 
-# ---------------------------------------------------------------- risposte veloci (senza Calcifer)
+# ---------------------------------------------------------------- risposte veloci (senza Vegapunk)
 def r_sonno():
     o = leggi(SALUTE).get('oggi', {})
     n = o.get('sonno')
@@ -157,11 +157,11 @@ if CON_SALUTE:
     VELOCI += [(r'passi|cammin', r_passi)]
 
 
-# ---------------------------------------------------------------- Calcifer
-def chiedi_calcifer(domanda):
+# ---------------------------------------------------------------- Vegapunk
+def chiedi_vegapunk(domanda):
     a_chi = f'a {NOME} ' if NOME else ''
     fonti = f'{AGENDA} (turni e impegni)' + (f' e {SALUTE} (dati del bracciale)' if CON_SALUTE else '')
-    prompt = (f'Sei Calcifer, rispondi {a_chi}che ti parla da Alexa: massimo 3 frasi brevi in italiano, da leggere ad alta voce, '
+    prompt = (f'Sei Vegapunk, rispondi {a_chi}che ti parla da Alexa: massimo 3 frasi brevi in italiano, da leggere ad alta voce, '
               f'niente elenchi, simboli o markdown. Se servono dati, leggi solo questi file: {fonti}. Domanda: {domanda}')
     cartelle = [os.path.dirname(AGENDA)] + ([os.path.dirname(SALUTE)] if CON_SALUTE else [])
     cmd = [CLAUDE, '-p', prompt, '--allowedTools', 'Read']
@@ -227,7 +227,7 @@ def rispondi(domanda):
         if re.search(regola, d) and len(d.split()) <= 8:
             return f(d) if f is r_turno else f()
     pronta.update(domanda=domanda, risposta=None, in_corso=True)
-    th = threading.Thread(target=chiedi_calcifer, args=(domanda,), daemon=True)
+    th = threading.Thread(target=chiedi_vegapunk, args=(domanda,), daemon=True)
     th.start(); th.join(ATTESA)
     if pronta['risposta']:
         return pronta['risposta']
