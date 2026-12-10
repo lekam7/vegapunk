@@ -1,8 +1,10 @@
-# Vegapunk
+# Vegapunk · il tuo second brain con l'IA, in italiano
 
-<p align="center"><img src="docs/marchio/copertina.png" alt="Vegapunk: un assistente, cinque aiutanti" width="720"></p>
+<p align="center"><img src="docs/marchio/copertina.png" alt="Vegapunk, second brain in italiano: un assistente, cinque aiutanti" width="720"></p>
 
-**Un assistente, cinque aiutanti.** Sito e video: https://lekam7.github.io/vegapunk/
+**Un assistente, cinque aiutanti.** Un secondo cervello per Claude Code con memoria, agenda e aiutanti già
+pronti: niente prompt da riscrivere ogni volta, meno token sprecati, e lo modifichi come vuoi.
+Sito e video: https://lekam7.github.io/vegapunk/
 
 ## Cos'è
 Vegapunk è un **assistente personale in italiano** costruito sopra **Claude Code** (il programma di Anthropic
