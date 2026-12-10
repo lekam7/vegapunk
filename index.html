@@ -99,6 +99,18 @@
   .privacy h3 { margin: 0 0 6px; font-size: 18px; }
   .privacy p { margin: 0; color: #cfd3d8; font-size: 16px; }
 
+  .schema { display: grid; gap: 12px; }
+  .nodo { background: var(--sup); border: 1px solid var(--bordo); border-radius: 14px; padding: 14px 18px; }
+  .nodo strong { display: block; font-size: 18px; }
+  .nodo span { color: var(--spento); font-size: 15px; }
+  .nodo-tu { max-width: 420px; margin: 0 auto; width: 100%; text-align: center; }
+  .nodo-capo { max-width: 620px; margin: 0 auto; width: 100%; text-align: center; border-color: var(--ambra); background: #1d1a12; }
+  .nodo-capo strong { color: var(--ambra); font-size: 22px; }
+  .agenti .nodo strong { color: var(--menta); }
+  .nodo-base { background: var(--sup2); }
+  .freccia { text-align: center; color: var(--ambra); font-size: 26px; line-height: 1; }
+  .agenti, .basi { display: grid; gap: 12px; }
+  .basi { margin-top: 14px; padding-top: 18px; border-top: 1px dashed var(--bordo); }
   .finale { text-align: center; padding: 56px 0; }
   .finale p { color: var(--spento); max-width: 36em; margin: 0 auto 24px; }
 
@@ -111,6 +123,8 @@
     .esempi { grid-template-columns: 1fr 1fr; }
     .requisiti { grid-template-columns: repeat(3, 1fr); }
     .privacy { grid-template-columns: 1fr 1fr; }
+    .agenti { grid-template-columns: repeat(5, 1fr); }
+    .basi { grid-template-columns: repeat(4, 1fr); }
   }
   @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
 </style>
@@ -137,7 +151,7 @@
   <figure class="video" style="margin:0 auto">
     <video src="demo.mp4" poster="poster.jpg" controls muted playsinline preload="none" width="1080" height="1920"
       aria-label="Video dimostrativo di Vegapunk con dati di esempio"></video>
-    <p>Dimostrazione con dati di esempio, senza audio (106 secondi).</p>
+    <p>Dimostrazione con dati di esempio, senza audio (2 minuti).</p>
   </figure>
 </div>
 
@@ -182,6 +196,31 @@
     </article>
   </div>
   <p class="nota-dati">Le risposte vere cambiano ogni volta: Vegapunk è un insieme di regole e comandi pronti che guidano Claude, non un programma con frasi fisse.</p>
+</section>
+
+<section id="come-funziona">
+  <h2>Come funziona</h2>
+  <p class="intro-sezione">Un assistente principale, cinque specialisti, una memoria e alcuni comandi pronti.</p>
+  <div class="schema">
+    <div class="nodo nodo-tu"><strong>Tu</strong><span>scrivi come in chat, in italiano</span></div>
+    <div class="freccia" aria-hidden="true">↓</div>
+    <div class="nodo nodo-capo"><strong>Vegapunk</strong><span>l'assistente principale: ti risponde, segue le tue regole, fa da solo le cose brevi e passa i lavori lunghi allo specialista giusto</span></div>
+    <div class="freccia" aria-hidden="true">↓</div>
+    <div class="agenti">
+      <div class="nodo"><strong>Organizzatore</strong><span>turni, impegni, agenda e posta</span></div>
+      <div class="nodo"><strong>Investimenti</strong><span>risparmi, bollette, 730, bonus e INPS</span></div>
+      <div class="nodo"><strong>Stratega</strong><span>ogni mattina cerca cosa migliorare e te lo propone</span></div>
+      <div class="nodo"><strong>Custode</strong><span>la domenica mette in ordine memoria e cartelle</span></div>
+      <div class="nodo"><strong>Buggy</strong><span>scrive e sistema piccoli programmi per te</span></div>
+    </div>
+    <div class="basi">
+      <div class="nodo nodo-base"><strong>Memoria</strong><span>le cose in sospeso, il quaderno condiviso con Claude sul telefono, la wiki dei video studiati</span></div>
+      <div class="nodo nodo-base"><strong>Comandi pronti</strong><span>«buonanotte», «salva», «trascrivi questo video», il controllo della domenica</span></div>
+      <div class="nodo nodo-base"><strong>Agenda sul desktop</strong><span>un riquadro sempre visibile con impegni e scadenze</span></div>
+      <div class="nodo nodo-base"><strong>Moduli per la casa</strong><span>facoltativi: Alexa, un mini server, i dati del bracciale</span></div>
+    </div>
+  </div>
+  <p class="nota-dati">Tutte le "intelligenze" sono lo stesso Claude con istruzioni diverse: ognuna conosce solo il suo lavoro, così risponde meglio e consuma meno. Le regole comuni (italiano, niente password salvate, conferma prima di inviare, spendere o cancellare) valgono per tutte.</p>
 </section>
 
 <section>
