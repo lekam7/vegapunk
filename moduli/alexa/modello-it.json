@@ -1,0 +1,188 @@
+{
+ "interactionModel": {
+  "languageModel": {
+   "invocationName": "mio assistente",
+   "intents": [
+    {
+     "name": "AMAZON.CancelIntent",
+     "samples": []
+    },
+    {
+     "name": "AMAZON.HelpIntent",
+     "samples": []
+    },
+    {
+     "name": "AMAZON.StopIntent",
+     "samples": []
+    },
+    {
+     "name": "AMAZON.NavigateHomeIntent",
+     "samples": []
+    },
+    {
+     "name": "AMAZON.FallbackIntent",
+     "samples": []
+    },
+    {
+     "name": "ChiediIntent",
+     "slots": [
+      {
+       "name": "domanda",
+       "type": "AMAZON.SearchQuery"
+      }
+     ],
+     "samples": [
+      "come {domanda}",
+      "che {domanda}",
+      "cosa {domanda}",
+      "quanto {domanda}",
+      "quanti {domanda}",
+      "quando {domanda}",
+      "perché {domanda}",
+      "dove {domanda}",
+      "chi {domanda}",
+      "qual è {domanda}",
+      "dimmi {domanda}",
+      "domanda {domanda}",
+      "voglio sapere {domanda}",
+      "secondo te {domanda}",
+      "posso {domanda}",
+      "devo {domanda}",
+      "mi serve {domanda}",
+      "ho {domanda}",
+      "sono {domanda}",
+      "il {domanda}",
+      "la {domanda}",
+      "lo {domanda}",
+      "i {domanda}",
+      "gli {domanda}",
+      "le {domanda}",
+      "il mio {domanda}",
+      "la mia {domanda}",
+      "i miei {domanda}",
+      "le mie {domanda}",
+      "mi {domanda}",
+      "se {domanda}",
+      "di {domanda}",
+      "per {domanda}",
+      "a {domanda}",
+      "un {domanda}",
+      "una {domanda}",
+      "com'è {domanda}",
+      "quale {domanda}",
+      "quali {domanda}",
+      "può {domanda}",
+      "puoi {domanda}",
+      "fammi {domanda}",
+      "raccontami {domanda}",
+      "consigliami {domanda}",
+      "aiutami {domanda}"
+     ]
+    },
+    {
+     "name": "ChiediOggiIntent",
+     "slots": [{"name": "domanda", "type": "AMAZON.SearchQuery"}],
+     "samples": ["oggi {domanda}"]
+    },
+    {
+     "name": "ChiediDomaniIntent",
+     "slots": [{"name": "domanda", "type": "AMAZON.SearchQuery"}],
+     "samples": ["domani {domanda}"]
+    },
+    {
+     "name": "ChiediStaseraIntent",
+     "slots": [{"name": "domanda", "type": "AMAZON.SearchQuery"}],
+     "samples": ["stasera {domanda}"]
+    },
+    {
+     "name": "ChiediStanotteIntent",
+     "slots": [{"name": "domanda", "type": "AMAZON.SearchQuery"}],
+     "samples": ["stanotte {domanda}"]
+    },
+    {
+     "name": "RispostaIntent",
+     "slots": [],
+     "samples": [
+      "la risposta",
+      "dammi la risposta",
+      "allora",
+      "hai finito",
+      "risposta",
+      "cosa hai trovato"
+     ]
+    },
+    {
+     "name": "SveglieIntent",
+     "slots": [],
+     "samples": [
+      "di mettere le sveglie",
+      "metti le sveglie",
+      "mettere le sveglie",
+      "imposta le sveglie",
+      "di impostare le sveglie",
+      "prepara le sveglie",
+      "di preparare le sveglie",
+      "le sveglie",
+      "sveglie",
+      "aggiorna le sveglie",
+      "di aggiornare le sveglie"
+     ]
+    },
+    {
+     "name": "AccendiIntent",
+     "slots": [
+      {
+       "name": "cosa",
+       "type": "AMAZON.SearchQuery"
+      }
+     ],
+     "samples": [
+      "accendi {cosa}",
+      "accendere {cosa}",
+      "di accendere {cosa}",
+      "ad accendere {cosa}",
+      "accendimi {cosa}"
+     ]
+    },
+    {
+     "name": "SpegniIntent",
+     "slots": [
+      {
+       "name": "cosa",
+       "type": "AMAZON.SearchQuery"
+      }
+     ],
+     "samples": [
+      "spegni {cosa}",
+      "spegnere {cosa}",
+      "di spegnere {cosa}",
+      "a spegnere {cosa}",
+      "spegnimi {cosa}"
+     ]
+    },
+    {
+     "name": "ImpostaIntent",
+     "slots": [
+      {
+       "name": "cosa",
+       "type": "AMAZON.SearchQuery"
+      }
+     ],
+     "samples": [
+      "metti {cosa}",
+      "mettere {cosa}",
+      "di mettere {cosa}",
+      "imposta {cosa}",
+      "impostare {cosa}",
+      "di impostare {cosa}",
+      "alza {cosa}",
+      "abbassa {cosa}",
+      "di alzare {cosa}",
+      "di abbassare {cosa}"
+     ]
+    }
+   ],
+   "types": []
+  }
+ }
+}

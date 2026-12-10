@@ -1,0 +1,35 @@
+{
+  "_leggimi": "Copia questo file come config.json e cambia i valori. Un controllo senza dati (vuoto o file mancante) viene saltato. I percorsi relativi partono dalla cartella della sentinella; %USERPROFILE% vale la tua cartella utente.",
+  "avvisi": "%USERPROFILE%\\Desktop\\Calcifer\\casa\\avvisi.json",
+  "registro": "sentinella.log",
+  "stato": "sentinella-stato.json",
+  "prefisso_attivita": "Calcifer",
+  "registri": [
+    "%USERPROFILE%\\termostato-turni\\caldaia_turni.log"
+  ],
+  "lab": {
+    "dati": "%USERPROFILE%\\Desktop\\Calcifer\\casa\\home-lab\\dati.json",
+    "vecchio_dopo_minuti": 10
+  },
+  "termostato": {
+    "id": "",
+    "chiavi_tuya": "tuya\\tinytuya.json",
+    "modi_automatici": ["auto", "temporary"],
+    "modo_ritocco": "temporary",
+    "ritocco_max_ore": 3
+  },
+  "caldaia_non_scalda": {
+    "sensori": ["termo-soggiorno", "termo-bagno"],
+    "dopo_minuti": 45,
+    "aumento_minimo": 0.2
+  },
+  "programma_caldaia": {
+    "registro": "%USERPROFILE%\\termostato-turni\\caldaia_turni.log",
+    "max_ore": 26,
+    "parola_ok": "confermato"
+  },
+  "stanze": [
+    {"nome": "Camera", "sensore": "termo-camera", "minimo": 16},
+    {"nome": "Studio", "sensore": "termo-studio", "minimo": 15}
+  ]
+}

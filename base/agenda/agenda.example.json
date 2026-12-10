@@ -1,0 +1,17 @@
+{
+  "ricorrenti": [
+    {"titolo": "Controllo della posta", "ora": "08:00", "giorni": "tutti", "agente": "organizzatore"},
+    {"titolo": "Controllo della domenica", "giorni": "dom", "agente": "custode"},
+    {"titolo": "Palestra", "ora": "18:30", "giorni": ["lun", "mer", "ven"], "agente": "calcifer"},
+    {"titolo": "Ricerca giornaliera di miglioramenti", "ora": "05:30", "giorni": "tutti", "agente": "stratega"}
+  ],
+  "eventi": [
+    {"titolo": "Turno 07:00-13:00", "data": "2027-01-18", "ora": "07:00", "agente": "organizzatore"},
+    {"titolo": "Dentista", "data": "2027-01-20", "ora": "16:00", "agente": "calcifer"},
+    {"titolo": "Scadenza bollo auto", "data": "2027-01-31", "agente": "calcifer"}
+  ],
+  "sospeso": [
+    {"titolo": "Prenotare la revisione della bicicletta elettrica", "agente": "calcifer", "area": "vita", "dal": "2027-01-10"},
+    {"titolo": "Provare la trascrizione dei video senza scheda NVIDIA", "agente": "buggy", "area": "officina", "dal": "2027-01-12"}
+  ]
+}

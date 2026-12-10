@@ -1,0 +1,41 @@
+{
+  "_leggimi": "Copia questo file come config.json e cambia i valori. %USERPROFILE% vale la tua cartella utente. Lascia vuoto (\"\") cio' che non usi.",
+  "nome_utente": "Mario",
+  "porta": 8790,
+  "agenda": "%USERPROFILE%\\Desktop\\Calcifer\\agenda\\agenda.json",
+  "salute": "",
+  "claude": "%USERPROFILE%\\.local\\bin\\claude.exe",
+  "python_casa": "C:\\Program Files\\Python312\\python.exe",
+  "sveglie": {
+    "_leggimi": "Per ogni turno in agenda ('Turno 07:00 ...') vale la prima regola con l'inizio del turno prima di 'turno_prima_delle'. I giorni senza turno (riposo) non hanno sveglia.",
+    "giorni": 7,
+    "fuso_orario": "Europe/Rome",
+    "regole": [
+      {"turno_prima_delle": "08:00", "sveglia": "06:00"},
+      {"turno_prima_delle": "12:00", "sveglia": "06:30"},
+      {"turno_prima_delle": "24:00", "sveglia": "10:30"}
+    ]
+  },
+  "casa": {
+    "luci": {
+      "script": "",
+      "argomenti_prima": ["tutte"],
+      "nome": "le luci della camera"
+    },
+    "clima_modulo": "",
+    "condizionatori": {
+      "camera": {"id": "SCRIVI-QUI-ID-CONDIZIONATORE", "nome": "la camera", "parole": ["camera"]},
+      "soggiorno": {"id": "SCRIVI-QUI-ID-CONDIZIONATORE", "nome": "il soggiorno", "parole": ["soggiorno", "salotto"]}
+    },
+    "condizionatore_predefinito": "camera",
+    "modo_caldo": "1",
+    "temperatura_min": 16,
+    "temperatura_max": 30,
+    "da_non_toccare": [
+      {"parole": ["presa", "computer", "pc"], "risposta": "La presa del computer non la tocco mai."},
+      {"parole": ["caldaia", "termostato", "riscaldamento"], "risposta": "La caldaia la gestiscono le automazioni: da qui non la tocco."},
+      {"parole": ["tv", "televisione", "televisore"], "risposta": "La televisione da qui non la comando."},
+      {"parole": ["ospiti"], "risposta": "Il condizionatore della camera degli ospiti lo gestiscono le automazioni: da qui non lo tocco."}
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+# File che NON devono mai finire su GitHub: chiavi, dati personali, file di stato.
+# Si pubblicano solo i file ".example" e i programmi.
+
+# Chiavi e credenziali
+config.env
+.env
+*.env
+*.pem
+*.key
+.credentials.json
+tinytuya.json
+tuya/
+alexa-config.json
+clima-token.json
+clima-*.json
+.google-health-mcp/
+
+# Dati personali (si copiano dagli .example e restano solo sul tuo PC)
+in-sospeso.md
+cose-fatte.md
+profilo.md
+agenda.json
+posizione.json
+salute/
+proposte/
+turni/
+avvisi*.json
+*-stato.json
+stratega-attivita.txt
+casa-3d*.html
+
+# Impostazioni e dati dei moduli (si copiano dagli .example e restano solo sul tuo computer)
+config.json
+dati.json
+storico.jsonl
+env/
+
+# Trascrizioni e pagine della wiki (restano solo le cartelle vuote)
+memoria/wiki/fonti/*
+memoria/wiki/pagine/*
+!memoria/wiki/fonti/.gitkeep
+!memoria/wiki/pagine/.gitkeep
+
+# Registri, copie e file temporanei
+*.log
+*.log.*
+*.tmp
+*.csv
+*.bak
+*.bak*
+__pycache__/
+*.pyc
+*.lnk
+.obsidian/

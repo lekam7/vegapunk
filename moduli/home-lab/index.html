@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e1013">
+<title>Casa - esempio</title>
+<style>
+/* Pagina d'ESEMPIO del Lab: appartamento, stanze e apparecchi inventati. Tutto locale, nessun file da internet. */
+:root{
+  --bg:#0e1013; --panel:#15181d; --line:rgba(255,255,255,.08); --fg:#e8eaed; --muted:#9aa0a6;
+  --warm:#e0a458; --cool:#6fa8dc; --ok:#5fb98b; --warn:#d9a441; --err:#d96c6c;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;
+  padding:max(14px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 20px}
+.eyebrow{font:600 .68rem/1 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font:600 1.45rem/1.15 system-ui,sans-serif;margin:0}
+.sub{color:var(--muted);font-size:.82rem;margin:4px 0 0}
+.badge{font-size:.72rem;color:var(--warn);border:1px solid rgba(217,164,65,.4);border-radius:999px;padding:3px 10px}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px}
+@media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+.card h2{font:600 .7rem/1 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+svg{display:block;width:100%;height:auto}
+.stanza rect{stroke:#0e1013;stroke-width:6;cursor:pointer;transition:opacity .2s}
+.stanza:hover rect{opacity:.85}
+.stanza.sel rect{stroke:var(--warm)}
+.nome{font:600 22px system-ui,sans-serif;fill:#0e1013;text-anchor:middle;pointer-events:none}
+.temp{font:700 34px system-ui,sans-serif;fill:#0e1013;text-anchor:middle;pointer-events:none}
+.legenda{margin-top:10px}
+.legenda .bar{height:6px;border-radius:3px;background:linear-gradient(90deg,#6fa8dc,#5fb98b,#e0a458,#d96c6c)}
+.legenda .sc{display:flex;justify-content:space-between;color:var(--muted);font-size:.66rem;margin-top:4px}
+.stanze{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.st{background:#111418;border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:inset 3px 0 0 var(--c);cursor:pointer}
+.st.sel{border-color:rgba(224,164,88,.55)}
+.st h3{font:600 .82rem/1.2 system-ui,sans-serif;margin:0;color:#c9ccd1}
+.st .t{font:600 1.8rem/1.15 system-ui,sans-serif;font-variant-numeric:tabular-nums;margin-top:6px}
+.st .t small{font-size:.45em;color:var(--muted);margin-left:2px}
+.st .u{color:var(--muted);font-size:.76rem}
+.app{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:.86rem}
+.app:first-of-type{border-top:0}
+.pt{width:9px;height:9px;border-radius:50%;flex:none;background:#3a3f46}
+.pt.on{background:var(--ok);box-shadow:0 0 6px var(--ok)}
+.pt.caldo{background:var(--warm);box-shadow:0 0 6px var(--warm)}
+.pt.err{background:var(--err)}
+.app .q{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}
+.timebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.timebar input{flex:1 1 220px;accent-color:var(--warm)}
+#ora{font-variant-numeric:tabular-nums;font-size:.85rem;min-width:6em}
+button{font:500 .8rem system-ui,sans-serif;color:var(--fg);background:#1c2026;border:1px solid var(--line);border-radius:10px;padding:7px 12px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--warm);outline-offset:2px}
+.note{color:var(--muted);font-size:.78rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <p class="eyebrow">Home Lab</p>
+      <h1>Casa</h1>
+      <p class="sub" id="aggiornato">Dati d'esempio</p>
+    </div>
+    <span class="badge" id="fonte">Esempio con dati inventati</span>
+  </header>
+
+  <div class="grid">
+    <section class="card" aria-label="Pianta">
+      <h2>Pianta</h2>
+      <svg id="pianta" viewBox="0 0 1000 620" role="img" aria-label="Pianta dell'appartamento d'esempio"></svg>
+      <div class="legenda">
+        <div class="bar"></div>
+        <div class="sc"><span>15 °C</span><span>18</span><span>21</span><span>24 °C</span></div>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Apparecchi">
+      <h2 id="titolo-app">Apparecchi</h2>
+      <div id="apparecchi"></div>
+    </section>
+  </div>
+
+  <section class="card" aria-label="Stanze">
+    <h2>Stanze</h2>
+    <div class="stanze" id="stanze"></div>
+  </section>
+
+  <section class="card timebar" aria-label="Ora del giorno">
+    <label for="cursore">Ora</label>
+    <input id="cursore" type="range" min="0" max="95" step="1">
+    <span id="ora"></span>
+    <button id="adesso" type="button">Adesso</button>
+  </section>
+
+  <p class="note">Pagina d'esempio del modulo Lab di Calcifer: la pianta, le stanze e gli apparecchi sono inventati.
+  Se la apri da un piccolo server web nella stessa cartella di un <code>dati.json</code>, mostra i dati veri di quel file.</p>
+</div>
+
+<script>
+/* ---------- appartamento inventato: stanze in coordinate della pianta (non sono misure reali) ---------- */
+const STANZE = [
+  {id:'soggiorno', nome:'Soggiorno', x:20,  y:20,  w:480, h:330, sensore:'termo-soggiorno'},
+  {id:'cucina',    nome:'Cucina',    x:500, y:20,  w:260, h:330, sensore:'termo-cucina'},
+  {id:'bagno',     nome:'Bagno',     x:760, y:20,  w:220, h:220, sensore:'termo-bagno'},
+  {id:'camera',    nome:'Camera',    x:20,  y:350, w:420, h:250, sensore:'termo-camera'},
+  {id:'studio',    nome:'Studio',    x:440, y:350, w:320, h:250, sensore:'termo-studio'},
+  {id:'ingresso',  nome:'Ingresso',  x:760, y:240, w:220, h:360, sensore:null}
+];
+
+/* ---------- dati finti: stesso formato di dati.json (vedi README) ---------- */
+function datiFinti(minuti){
+  const h = minuti/60;
+  const onda = (base, amp, fase) => +(base + amp*Math.sin((h-fase)/24*2*Math.PI)).toFixed(1);
+  const riscaldamento = (h>=6 && h<9) || (h>=17 && h<22.5);
+  const d = new Date(); d.setHours(0,0,0,0); d.setMinutes(minuti);
+  const due = n => String(n).padStart(2,'0');
+  return {
+    aggiornato: `${d.getFullYear()}-${due(d.getMonth()+1)}-${due(d.getDate())}T${due(d.getHours())}:${due(d.getMinutes())}:00`,
+    apparecchi: [
+      {id:'termo-soggiorno', nome:'Termometro', stanza:'soggiorno', temperatura:onda(19.8,1.6,10)},
+      {id:'termo-cucina',    nome:'Termometro', stanza:'cucina',    temperatura:onda(20.4,1.9,12)},
+      {id:'termo-bagno',     nome:'Termometro', stanza:'bagno',     temperatura:onda(20.9,1.2,9)},
+      {id:'termo-camera',    nome:'Termometro', stanza:'camera',    temperatura:onda(18.2,1.4,7)},
+      {id:'termo-studio',    nome:'Termometro', stanza:'studio',    temperatura:onda(17.6,1.8,13)},
+      {id:'termostato',      nome:'Termostato', stanza:'ingresso',  acceso:true, lavora:riscaldamento, tipo:'termostato', valore: riscaldamento?'scalda a 20,5 °C':'attesa, 17 °C'},
+      {id:'clima-camera',    nome:'Condizionatore', stanza:'camera', acceso:h>=22.5||h<0.5, lavora:h>=22.5||h<0.5, tipo:'clima', valore:'caldo 21 °C'},
+      {id:'luci-soggiorno',  nome:'Luci', stanza:'soggiorno', acceso:h>=18 && h<23.5, tipo:'luce', valore:'70%'},
+      {id:'presa-studio',    nome:'Presa del PC', stanza:'studio', acceso:true, tipo:'presa', valore:'non comandabile'}
+    ]
+  };
+}
+
+/* ---------- colori ---------- */
+function colore(t){
+  if(typeof t!=='number') return '#3a3f46';
+  const stop=[[15,[111,168,220]],[18,[95,185,139]],[21,[224,164,88]],[24,[217,108,108]]];
+  if(t<=stop[0][0]) return `rgb(${stop[0][1]})`;
+  for(let i=1;i<stop.length;i++){
+    if(t<=stop[i][0]){
+      const [a,ca]=stop[i-1],[b,cb]=stop[i],k=(t-a)/(b-a);
+      return `rgb(${ca.map((v,j)=>Math.round(v+(cb[j]-v)*k)).join(',')})`;
+    }
+  }
+  return `rgb(${stop[stop.length-1][1]})`;
+}
+const fmt = t => typeof t==='number' ? t.toFixed(1).replace('.',',') : '–';
+const inStanza = (a, s) => String(a.stanza||'').toLowerCase() === s.id || String(a.stanza||'').toLowerCase() === s.nome.toLowerCase();
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- disegno ---------- */
+let scelta = 'soggiorno', datiVeri = null;
+const svg = document.getElementById('pianta');
+
+function disegna(dati){
+  const app = Object.fromEntries(dati.apparecchi.map(a=>[a.id,a]));
+  svg.innerHTML = STANZE.map(s=>{
+    const t = s.sensore && app[s.sensore] ? app[s.sensore].temperatura : null;
+    return `<g class="stanza${s.id===scelta?' sel':''}" data-id="${s.id}" tabindex="0" role="button" aria-label="${esc(s.nome)}">
+      <rect x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" rx="14" fill="${colore(t)}"></rect>
+      <text class="nome" x="${s.x+s.w/2}" y="${s.y+s.h/2-12}">${esc(s.nome)}</text>
+      <text class="temp" x="${s.x+s.w/2}" y="${s.y+s.h/2+28}">${t==null?'':fmt(t)+'°'}</text></g>`;
+  }).join('');
+  svg.querySelectorAll('.stanza').forEach(g=>{
+    const scegli = ()=>{ scelta=g.dataset.id; aggiorna(); };
+    g.addEventListener('click', scegli);
+    g.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); scegli(); } });
+  });
+
+  document.getElementById('stanze').innerHTML = STANZE.map(s=>{
+    const t = s.sensore && app[s.sensore] ? app[s.sensore].temperatura : null;
+    const n = dati.apparecchi.filter(a=>inStanza(a,s) && !String(a.id).startsWith('termo-')).length;
+    return `<div class="st${s.id===scelta?' sel':''}" style="--c:${colore(t)}" data-id="${s.id}">
+      <h3>${esc(s.nome)}</h3><div class="t">${fmt(t)}<small>°C</small></div>
+      <div class="u">${n ? n+' apparecch'+(n===1?'io':'i') : 'nessun apparecchio'}</div></div>`;
+  }).join('');
+  document.querySelectorAll('.st').forEach(el=>el.addEventListener('click',()=>{ scelta=el.dataset.id; aggiorna(); }));
+
+  const st = STANZE.find(s=>s.id===scelta);
+  document.getElementById('titolo-app').textContent = 'Apparecchi: ' + st.nome;
+  const lista = dati.apparecchi.filter(a=>inStanza(a,st));
+  document.getElementById('apparecchi').innerHTML = lista.length ? lista.map(a=>{
+    const cl = a.errore ? 'err' : a.lavora && a.tipo!=='luce' ? 'caldo' : a.acceso ? 'on' : '';
+    const v = a.temperatura!=null ? fmt(a.temperatura)+' °C' : (a.valore || (a.acceso?'acceso':'spento'));
+    return `<div class="app"><span class="pt ${cl}"></span><span>${esc(a.nome)}</span><span class="q">${esc(v)}</span></div>`;
+  }).join('') : '<p class="note">Nessun apparecchio in questa stanza.</p>';
+
+  const quando = new Date(dati.aggiornato);
+  document.getElementById('aggiornato').textContent = 'Aggiornato alle ' +
+    quando.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
+}
+
+/* ---------- cursore del tempo (solo con i dati d'esempio) ---------- */
+const cursore = document.getElementById('cursore'), etichetta = document.getElementById('ora');
+function minutiAdesso(){ const d=new Date(); return d.getHours()*60+d.getMinutes(); }
+cursore.value = Math.floor(minutiAdesso()/15);
+function aggiorna(){
+  const m = +cursore.value*15;
+  etichetta.textContent = String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+  disegna(datiVeri || datiFinti(m));
+}
+cursore.addEventListener('input', aggiorna);
+document.getElementById('adesso').addEventListener('click', ()=>{ cursore.value=Math.floor(minutiAdesso()/15); aggiorna(); });
+
+/* ---------- dati veri, se la pagina e' servita accanto a un dati.json ---------- */
+if(location.protocol.startsWith('http')){
+  fetch('dati.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
+    if(d && Array.isArray(d.apparecchi)){
+      datiVeri = d;
+      document.getElementById('fonte').textContent = 'Dati da dati.json';
+      cursore.disabled = true;
+      aggiorna();
+    }
+  }).catch(()=>{});
+}
+aggiorna();
+</script>
+</body>
+</html>
