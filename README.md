@@ -48,7 +48,7 @@ vegapunk/
   installa.ps1              l'installazione guidata, in italiano
   base/                     il cuore di Vegapunk
     CLAUDE.example.md         le regole (da compilare con il tuo nome)
-    agents/                   4 agenti: buggy, organizzatore, stratega, custode
+    agents/                   5 agenti: buggy, organizzatore, stratega, custode, investimenti
     skills/                   4 comandi pronti: buonanotte, controllo-domenica, salva-quaderno, trascrivi-video
     in-sospeso.example.md     esempio della lista dei lavori aperti (Vita e Officina)
     cose-fatte.example.md     esempio dell'elenco delle cose chiuse

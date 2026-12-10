@@ -11,7 +11,8 @@ BG, CARD, TXT, MUTED, ACCENT, LINE = '#1C1E24', '#23262E', '#E6E8EE', '#8A90A0',
 SCURO, SCELTO, SPENTO, FERMA = '#14161B', '#30354A', '#555B6A', '#F0A35E'
 AGENTI = {'vegapunk': ('#FF8A3D', 'Vegapunk'), 'organizzatore': ('#8FA6FF', 'Organizzatore'),
           'buggy': ('#6FD3A8', 'Buggy'), 'stratega': ('#B39DFF', 'Stratega'),
-          'custode': ('#A8C97F', 'Custode')}  # per un nuovo agente aggiungi qui: 'nome': ('#colore', 'Etichetta')
+          'custode': ('#A8C97F', 'Custode'),
+          'investimenti': ('#E8C547', 'Investimenti')}  # per un nuovo agente aggiungi qui: 'nome': ('#colore', 'Etichetta')
 GIORNI = ['lun', 'mar', 'mer', 'gio', 'ven', 'sab', 'dom']
 NOMI = ['Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato', 'Domenica']
 MESI = ['Gennaio', 'Febbraio', 'Marzo', 'Aprile', 'Maggio', 'Giugno', 'Luglio', 'Agosto',
