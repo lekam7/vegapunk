@@ -37,6 +37,7 @@ ogni volta cosa incollare e cosa si deve vedere.
 - **Alexa:** un account **Amazon Developer** (gratuito) e un Echo.
 - **Tailscale** (rete privata; per Alexa serve la funzione Funnel).
 - **Scheda video NVIDIA**, solo per trascrivere i video più in fretta con Whisper (senza funziona lo stesso, ma molto più lentamente).
+- **Agent Skills** di Addy Osmani (gratuite, MIT): 26 skill per programmare che `buggy` usa solo quando servono; installazione e blocco di quelle inutili in `docs/installazione-passo-passo.md`.
 
 ## Costi possibili
 - Vegapunk è gratuito. **Claude Code no:** serve un abbonamento Anthropic a pagamento (prezzi su claude.com/pricing).

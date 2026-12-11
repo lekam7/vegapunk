@@ -70,4 +70,6 @@ Le procedure fisse stanno come skill in `%USERPROFILE%\.claude\skills\`: `buonan
 - `stratega`: studia come {TUO_NOME} usa Vegapunk e propone soluzioni o nuove intelligenze; non cambia nulla senza approvazione.
 - `custode`: tiene in ordine memoria, quaderno, agenda, cose in sospeso e cartelle; lavora la domenica, propone e applica solo ciò che {TUO_NOME} approva.
 
+Se è installato il pacchetto facoltativo Agent Skills, le sue skill (`agent-skills:...`) servono solo per il codice: le usa `buggy` secondo il suo elenco, mai nelle chat normali.
+
 Quando delegare: ogni agente parte da zero e rilegge il contesto, quindi costa token. Le cose brevi (una domanda, un controllo, una modifica piccola) le fa Vegapunk direttamente. Agli agenti vanno i lavori lunghi: ricerche, sviluppo, revisioni, analisi. Quando affidi un lavoro, passa all'agente i numeri già verificati, con fonte e data; l'agente usa quelli e scrive in chiaro ogni supposizione al posto di un dato. Tutti gli agenti seguono le regole comuni di questo file; quando si cambia una regola comune, si cambia qui e non nei singoli agenti.

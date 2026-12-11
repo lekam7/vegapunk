@@ -226,6 +226,22 @@ l'ultima riga **senza** `-Prova`: devi vedere `Attivita' 'Vegapunk Stratega' cre
 Le idee arrivano in `Desktop\Vegapunk\proposte\`; messaggi ed errori in `stratega-giorno\stratega-giorno.log`.
 `Set-ExecutionPolicy -Scope Process` vale solo per quella finestra: non cambia le impostazioni del PC.
 
+**Facoltativo: Agent Skills** (26 skill per programmare di Addy Osmani, licenza MIT:
+https://github.com/addyosmani/agent-skills). Servono solo a `buggy`, che le usa secondo l'elenco nel suo file.
+In PowerShell:
+```
+claude plugin marketplace add addyosmani/agent-skills
+claude plugin install agent-skills@addy-agent-skills --scope user
+```
+**Devi vedere:** `Successfully installed plugin: agent-skills@addy-agent-skills`.
+Poi blocca le 12 skill che a Vegapunk non servono o che partirebbero da sole in ogni chat (aggiunge solo
+righe di blocco a `%USERPROFILE%\.claude\settings.json`, il resto resta com'è):
+```
+python -c "import json,os;p=os.path.expanduser('~/.claude/settings.json');d=json.load(open(p,encoding='utf-8')) if os.path.exists(p) else {};x=d.setdefault('permissions',{}).setdefault('deny',[]);[x.append(r) for r in ['Skill(agent-skills:%s)'%s for s in 'using-agent-skills context-engineering interview-me doubt-driven-development code-simplification accessibility-engineering api-and-interface-design browser-testing-with-devtools ci-cd-and-automation constraint-driven-development deprecation-and-migration observability-and-instrumentation'.split()] if r not in x];json.dump(d,open(p,'w',encoding='utf-8'),ensure_ascii=False,indent=2);print('bloccate',len(x))"
+```
+**Devi vedere:** `bloccate` seguito da un numero (almeno 12). Per togliere il pacchetto:
+`claude plugin uninstall agent-skills@addy-agent-skills`.
+
 ## 11. Moduli
 Ognuno ha il suo README con i passi: `moduli\server-casa\`, `moduli\alexa\`, `moduli\fitbit\GUIDA.md`,
 `moduli\home-lab\`. Prima leggi [sicurezza.md](sicurezza.md).
