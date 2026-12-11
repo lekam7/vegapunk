@@ -57,7 +57,7 @@ vegapunk/
     CLAUDE.example.md         le regole (da compilare con il tuo nome)
     agents/                   5 agenti: buggy, organizzatore, stratega, custode, investimenti
     skills/                   4 comandi pronti: buonanotte, controllo-domenica, salva-quaderno, trascrivi-video
-    in-sospeso.example.md     esempio della lista dei lavori aperti (Vita e Officina)
+    in-sospeso.example.md     esempio della lista dei lavori aperti (Vita, Officina, In attesa)
     cose-fatte.example.md     esempio dell'elenco delle cose chiuse
     agenda/                   widget dell'agenda sul desktop + agenda d'esempio
     stratega-giorno/          ricerca giornaliera di miglioramenti (facoltativa)

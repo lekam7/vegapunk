@@ -14,3 +14,7 @@ type: project
 
 ## Officina
 - Provare la trascrizione dei video su un portatile senza scheda NVIDIA — agisce: Vegapunk — ultima novità: 2027-01-12
+
+## In attesa
+<!-- Qui solo le cose in cui si aspetta qualcun altro. Le attese che hanno solo una data (rinnovi, scadenze) vanno solo in agenda. -->
+- Risposta del negozio sul reso delle cuffie: se non arriva entro una settimana, sollecitare — agisce: {TUO_NOME} — ultima novità: 2027-01-11

@@ -226,6 +226,49 @@ l'ultima riga **senza** `-Prova`: devi vedere `Attivita' 'Vegapunk Stratega' cre
 Le idee arrivano in `Desktop\Vegapunk\proposte\`; messaggi ed errori in `stratega-giorno\stratega-giorno.log`.
 `Set-ExecutionPolicy -Scope Process` vale solo per quella finestra: non cambia le impostazioni del PC.
 
+**Diario automatico del quaderno** (solo se hai fatto il passo 8; non usa l'abbonamento: niente IA). Ogni sera
+alle 21:30 copia nel diario del quaderno le righe nuove di `Desktop\Vegapunk\cose-fatte.md`, una voce per giorno,
+dopo averle passate da un filtro che toglie email, telefoni, IBAN, chiavi, indirizzi IP, targhe, codici e importi.
+Il filtro è una rete di sicurezza, non una garanzia (per esempio non riconosce i nomi): in `cose-fatte.md` non
+scrivere mai dati di altre persone, e il quaderno deve restare **privato**.
+1. Prova del filtro su righe inventate, poi prova "a secco" (mostra cosa scriverebbe, senza scrivere niente):
+   ```
+   python "$env:USERPROFILE\Desktop\quaderno\strumenti\diario-automatico.py" --test-privacy
+   python "$env:USERPROFILE\Desktop\quaderno\strumenti\diario-automatico.py" --prova
+   ```
+   **Devi vedere:** coppie di righe `PRIMA:` e `DOPO :`, con i dati sostituiti da `[email tolta]`, `[IBAN tolto]`
+   e simili; poi una riga che comincia con `[PROVA]` e dice quante righe nuove scriverebbe.
+2. L'attività serale (nella finestra normale di PowerShell, non serve l'amministratore):
+   ```
+   New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\strumenti" | Out-Null
+   $py = (Get-Command python).Source
+   $a = New-ScheduledTaskAction -Execute 'conhost.exe' -Argument "--headless cmd /c set PYTHONIOENCODING=utf-8&& `"$py`" `"$env:USERPROFILE\Desktop\quaderno\strumenti\diario-automatico.py`" >> `"$env:USERPROFILE\.claude\strumenti\diario-automatico-uscita.log`" 2>&1"
+   $t = New-ScheduledTaskTrigger -Daily -At '21:30'
+   $s = New-ScheduledTaskSettingsSet -StartWhenAvailable -ExecutionTimeLimit (New-TimeSpan -Minutes 10) -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
+   $p = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType Interactive -RunLevel Limited
+   Register-ScheduledTask 'Vegapunk Diario Automatico' -Action $a -Trigger $t -Settings $s -Principal $p
+   ```
+   **Devi vedere:** una tabellina con `Vegapunk Diario Automatico` e `Ready`. Se alle 21:30 il PC è spento,
+   l'attività parte appena lo riaccendi e accedi. Cosa ha scritto lo trovi in
+   `%USERPROFILE%\.claude\strumenti\diario-automatico.log`. La skill `buonanotte` usa lo stesso script per
+   controllare che le cose fatte del giorno siano nel diario. Per toglierla:
+   `Unregister-ScheduledTask 'Vegapunk Diario Automatico' -Confirm:$false`.
+
+**App Claude per prima all'accensione** (solo se usi l'app Claude per Windows e la vuoi aperta appena accedi).
+Windows avvia i programmi della cartella Esecuzione automatica qualche minuto dopo l'accesso; un'attività
+pianificata "all'accesso" la apre subito, con priorità più alta. Nella finestra normale di PowerShell:
+```
+$a = New-ScheduledTaskAction -Execute "$env:LOCALAPPDATA\AnthropicClaude\claude.exe"
+$t = New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME
+$s = New-ScheduledTaskSettingsSet -Priority 4 -ExecutionTimeLimit ([TimeSpan]::Zero) -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
+$p = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType Interactive -RunLevel Limited
+Register-ScheduledTask 'Vegapunk Claude Primo' -Action $a -Trigger $t -Settings $s -Principal $p
+```
+**Devi vedere:** una tabellina con `Vegapunk Claude Primo` e `Ready`. Se vedi "Accesso negato", ripeti in
+PowerShell aperto come amministratore. Poi, perché non parta due volte: Gestione attività (Ctrl+Maiusc+Esc) >
+**App di avvio** > tasto destro su **Claude** > **Disabilita**. Per tornare indietro:
+`Unregister-ScheduledTask 'Vegapunk Claude Primo' -Confirm:$false` e riabilita Claude nelle App di avvio.
+
 **Facoltativo: Agent Skills** (26 skill per programmare di Addy Osmani, licenza MIT:
 https://github.com/addyosmani/agent-skills). Servono solo a `buggy`, che le usa secondo l'elenco nel suo file.
 In PowerShell:
